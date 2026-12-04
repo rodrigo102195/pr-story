@@ -1,0 +1,132 @@
+{
+  "ref": {
+    "host": "github.com",
+    "owner": "example-org",
+    "repo": "notesync",
+    "number": 57
+  },
+  "pullRequest": {
+    "number": 57,
+    "title": "Add --dry-run to notesync sync",
+    "body": "Users asked to see what `notesync sync` will do before it overwrites anything.\n\nThis splits the sync into planning and execution so the plan can be printed without being executed, and adds `--dry-run`. The output now lists every operation in both modes.",
+    "html_url": "https://github.com/example-org/notesync/pull/57",
+    "state": "merged",
+    "merged_at": "2026-10-02T09:12:00Z",
+    "draft": false,
+    "user": {
+      "login": "dev-sam",
+      "html_url": "https://github.com/dev-sam"
+    },
+    "created_at": "2026-09-29T14:40:00Z",
+    "updated_at": "2026-10-02T09:12:00Z",
+    "labels": [
+      {
+        "name": "cli"
+      }
+    ],
+    "commits": 2,
+    "base": {
+      "ref": "main",
+      "sha": "c0ffee11c0ffee11c0ffee11c0ffee11c0ffee11"
+    },
+    "head": {
+      "ref": "dry-run",
+      "sha": "d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea"
+    },
+    "additions": 86,
+    "deletions": 19,
+    "changed_files": 4
+  },
+  "commits": [
+    {
+      "sha": "aa11bb22cc33dd44ee55ff66aa11bb22cc33dd44",
+      "commit": {
+        "message": "Extract sync planning into build_plan",
+        "author": {
+          "name": "Sam"
+        }
+      },
+      "author": {
+        "login": "dev-sam"
+      }
+    },
+    {
+      "sha": "d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea",
+      "commit": {
+        "message": "Add --dry-run and print planned operations",
+        "author": {
+          "name": "Sam"
+        }
+      },
+      "author": {
+        "login": "dev-sam"
+      }
+    }
+  ],
+  "files": [
+    {
+      "filename": "notesync/cli.py",
+      "status": "modified",
+      "additions": 11,
+      "deletions": 3,
+      "patch": "@@ -13,13 +13,21 @@ from notesync.sync.engine import sync\n def main(argv: list[str] | None = None) -> int:\n     parser = argparse.ArgumentParser(prog=\"notesync\")\n     commands = parser.add_subparsers(dest=\"command\", required=True)\n-    commands.add_parser(\"sync\", help=\"synchronize local notes with the remote store\")\n+    sync_parser = commands.add_parser(\"sync\", help=\"synchronize local notes with the remote store\")\n+    sync_parser.add_argument(\n+        \"--dry-run\",\n+        action=\"store_true\",\n+        help=\"show what would change without uploading or downloading anything\",\n+    )\n     args = parser.parse_args(argv)\n \n     config = load_config()\n     if args.command == \"sync\":\n-        changed = sync(LocalNotes(config.notes_dir), NoteStore(config.remote_url))\n-        print(f\"{changed} notes synchronized\")\n+        operations = sync(LocalNotes(config.notes_dir), NoteStore(config.remote_url), dry_run=args.dry_run)\n+        for operation in operations:\n+            print(f\"{operation.direction.value:>8}  {operation.name}  ({operation.reason})\")\n+        verb = \"would change\" if args.dry_run else \"changed\"\n+        print(f\"{len(operations)} notes {verb}\")\n     return 0\n \n "
+    },
+    {
+      "filename": "notesync/sync/engine.py",
+      "status": "modified",
+      "additions": 16,
+      "deletions": 16,
+      "patch": "@@ -3,24 +3,24 @@ from __future__ import annotations\n \n from notesync.local import LocalNotes\n from notesync.store import NoteStore\n+from notesync.sync.plan import Direction, Operation, build_plan\n \n \n-def sync(local: LocalNotes, remote: NoteStore) -> int:\n-    \"\"\"Copies newer notes in both directions. Returns the number of notes changed.\"\"\"\n-    changed = 0\n-    local_index = local.index()\n-    remote_index = remote.index()\n+def sync(local: LocalNotes, remote: NoteStore, dry_run: bool = False) -> list[Operation]:\n+    \"\"\"Brings both sides up to date and returns the operations performed.\n \n-    for name, local_mtime in local_index.items():\n-        remote_mtime = remote_index.get(name)\n-        if remote_mtime is None or local_mtime > remote_mtime:\n-            remote.upload(name, local.read(name))\n-            changed += 1\n+    With dry_run=True nothing is uploaded or downloaded; the planned operations are returned.\n+    \"\"\"\n+    plan = build_plan(local.index(), remote.index())\n+    if dry_run:\n+        return plan\n+    for operation in plan:\n+        execute(operation, local, remote)\n+    return plan\n \n-    for name, remote_mtime in remote_index.items():\n-        local_mtime = local_index.get(name)\n-        if local_mtime is None or remote_mtime > local_mtime:\n-            local.write(name, remote.download(name))\n-            changed += 1\n \n-    return changed\n+def execute(operation: Operation, local: LocalNotes, remote: NoteStore) -> None:\n+    if operation.direction is Direction.UPLOAD:\n+        remote.upload(operation.name, local.read(operation.name))\n+    else:\n+        local.write(operation.name, remote.download(operation.name))"
+    },
+    {
+      "filename": "notesync/sync/plan.py",
+      "status": "added",
+      "additions": 38,
+      "deletions": 0,
+      "patch": "@@ -0,0 +1,38 @@\n+\"\"\"Decides what a sync would change, without touching either side.\"\"\"\n+from __future__ import annotations\n+\n+from dataclasses import dataclass\n+from enum import Enum\n+\n+\n+class Direction(Enum):\n+    UPLOAD = \"upload\"\n+    DOWNLOAD = \"download\"\n+\n+\n+@dataclass(frozen=True)\n+class Operation:\n+    name: str\n+    direction: Direction\n+    reason: str\n+\n+\n+def build_plan(local_index: dict[str, float], remote_index: dict[str, float]) -> list[Operation]:\n+    \"\"\"Returns the operations that bring both sides up to date, sorted by note name.\n+\n+    A note is copied from the side where it is newer. Notes with equal modification\n+    times are left alone, so planning again from the same indexes yields nothing new.\n+    \"\"\"\n+    plan: list[Operation] = []\n+    for name in sorted(set(local_index) | set(remote_index)):\n+        local_mtime = local_index.get(name)\n+        remote_mtime = remote_index.get(name)\n+        if remote_mtime is None:\n+            plan.append(Operation(name, Direction.UPLOAD, \"missing remotely\"))\n+        elif local_mtime is None:\n+            plan.append(Operation(name, Direction.DOWNLOAD, \"missing locally\"))\n+        elif local_mtime > remote_mtime:\n+            plan.append(Operation(name, Direction.UPLOAD, \"newer locally\"))\n+        elif remote_mtime > local_mtime:\n+            plan.append(Operation(name, Direction.DOWNLOAD, \"newer remotely\"))\n+    return plan"
+    },
+    {
+      "filename": "tests/test_plan.py",
+      "status": "added",
+      "additions": 21,
+      "deletions": 0,
+      "patch": "@@ -0,0 +1,21 @@\n+from notesync.sync.plan import Direction, Operation, build_plan\n+\n+\n+def test_copies_missing_notes_both_ways():\n+    plan = build_plan({\"a.md\": 1.0}, {\"b.md\": 1.0})\n+    assert plan == [\n+        Operation(\"a.md\", Direction.UPLOAD, \"missing remotely\"),\n+        Operation(\"b.md\", Direction.DOWNLOAD, \"missing locally\"),\n+    ]\n+\n+\n+def test_newer_side_wins():\n+    plan = build_plan({\"a.md\": 5.0, \"b.md\": 1.0}, {\"a.md\": 3.0, \"b.md\": 2.0})\n+    assert [(op.name, op.direction) for op in plan] == [\n+        (\"a.md\", Direction.UPLOAD),\n+        (\"b.md\", Direction.DOWNLOAD),\n+    ]\n+\n+\n+def test_equal_times_are_left_alone():\n+    assert build_plan({\"a.md\": 2.0}, {\"a.md\": 2.0}) == []"
+    }
+  ],
+  "tree": [
+    "README.md",
+    "notesync/__init__.py",
+    "notesync/cli.py",
+    "notesync/config.py",
+    "notesync/local.py",
+    "notesync/store.py",
+    "notesync/sync/__init__.py",
+    "notesync/sync/engine.py",
+    "notesync/sync/plan.py",
+    "pyproject.toml",
+    "tests/test_plan.py",
+    "tests/test_store.py"
+  ],
+  "contents": {
+    "head": {
+      "notesync/__init__.py": "",
+      "notesync/cli.py": "\"\"\"Command line entry point.\"\"\"\nfrom __future__ import annotations\n\nimport argparse\nimport sys\n\nfrom notesync.config import load_config\nfrom notesync.local import LocalNotes\nfrom notesync.store import NoteStore\nfrom notesync.sync.engine import sync\n\n\ndef main(argv: list[str] | None = None) -> int:\n    parser = argparse.ArgumentParser(prog=\"notesync\")\n    commands = parser.add_subparsers(dest=\"command\", required=True)\n    sync_parser = commands.add_parser(\"sync\", help=\"synchronize local notes with the remote store\")\n    sync_parser.add_argument(\n        \"--dry-run\",\n        action=\"store_true\",\n        help=\"show what would change without uploading or downloading anything\",\n    )\n    args = parser.parse_args(argv)\n\n    config = load_config()\n    if args.command == \"sync\":\n        operations = sync(LocalNotes(config.notes_dir), NoteStore(config.remote_url), dry_run=args.dry_run)\n        for operation in operations:\n            print(f\"{operation.direction.value:>8}  {operation.name}  ({operation.reason})\")\n        verb = \"would change\" if args.dry_run else \"changed\"\n        print(f\"{len(operations)} notes {verb}\")\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+      "notesync/config.py": "\"\"\"Reads ~/.notesync.toml.\"\"\"\nfrom __future__ import annotations\n\nimport tomllib\nfrom dataclasses import dataclass\nfrom pathlib import Path\n\n\n@dataclass(frozen=True)\nclass Config:\n    notes_dir: str\n    remote_url: str\n\n\ndef load_config(path: Path = Path.home() / \".notesync.toml\") -> Config:\n    data = tomllib.loads(path.read_text(encoding=\"utf-8\"))\n    return Config(notes_dir=data[\"notes_dir\"], remote_url=data[\"remote_url\"])\n",
+      "notesync/local.py": "\"\"\"Notes stored as Markdown files in a local directory.\"\"\"\nfrom __future__ import annotations\n\nfrom pathlib import Path\n\n\nclass LocalNotes:\n    def __init__(self, directory: str) -> None:\n        self.directory = Path(directory)\n\n    def index(self) -> dict[str, float]:\n        return {path.name: path.stat().st_mtime for path in self.directory.glob(\"*.md\")}\n\n    def read(self, name: str) -> str:\n        return (self.directory / name).read_text(encoding=\"utf-8\")\n\n    def write(self, name: str, content: str) -> None:\n        (self.directory / name).write_text(content, encoding=\"utf-8\")\n",
+      "notesync/store.py": "\"\"\"HTTP client for the remote note store.\"\"\"\nfrom __future__ import annotations\n\nimport json\nimport urllib.request\n\n\nclass NoteStore:\n    def __init__(self, base_url: str, timeout: float = 10.0) -> None:\n        self.base_url = base_url.rstrip(\"/\")\n        self.timeout = timeout\n\n    def index(self) -> dict[str, float]:\n        \"\"\"Returns note names and their modification times, in seconds since the epoch.\"\"\"\n        with urllib.request.urlopen(f\"{self.base_url}/notes\", timeout=self.timeout) as response:\n            return {item[\"name\"]: item[\"mtime\"] for item in json.load(response)}\n\n    def download(self, name: str) -> str:\n        with urllib.request.urlopen(f\"{self.base_url}/notes/{name}\", timeout=self.timeout) as response:\n            return response.read().decode(\"utf-8\")\n\n    def upload(self, name: str, content: str) -> None:\n        request = urllib.request.Request(\n            f\"{self.base_url}/notes/{name}\", data=content.encode(\"utf-8\"), method=\"PUT\"\n        )\n        urllib.request.urlopen(request, timeout=self.timeout).close()\n",
+      "notesync/sync/__init__.py": "",
+      "notesync/sync/engine.py": "\"\"\"Synchronizes a local notes directory with the remote store.\"\"\"\nfrom __future__ import annotations\n\nfrom notesync.local import LocalNotes\nfrom notesync.store import NoteStore\nfrom notesync.sync.plan import Direction, Operation, build_plan\n\n\ndef sync(local: LocalNotes, remote: NoteStore, dry_run: bool = False) -> list[Operation]:\n    \"\"\"Brings both sides up to date and returns the operations performed.\n\n    With dry_run=True nothing is uploaded or downloaded; the planned operations are returned.\n    \"\"\"\n    plan = build_plan(local.index(), remote.index())\n    if dry_run:\n        return plan\n    for operation in plan:\n        execute(operation, local, remote)\n    return plan\n\n\ndef execute(operation: Operation, local: LocalNotes, remote: NoteStore) -> None:\n    if operation.direction is Direction.UPLOAD:\n        remote.upload(operation.name, local.read(operation.name))\n    else:\n        local.write(operation.name, remote.download(operation.name))\n",
+      "notesync/sync/plan.py": "\"\"\"Decides what a sync would change, without touching either side.\"\"\"\nfrom __future__ import annotations\n\nfrom dataclasses import dataclass\nfrom enum import Enum\n\n\nclass Direction(Enum):\n    UPLOAD = \"upload\"\n    DOWNLOAD = \"download\"\n\n\n@dataclass(frozen=True)\nclass Operation:\n    name: str\n    direction: Direction\n    reason: str\n\n\ndef build_plan(local_index: dict[str, float], remote_index: dict[str, float]) -> list[Operation]:\n    \"\"\"Returns the operations that bring both sides up to date, sorted by note name.\n\n    A note is copied from the side where it is newer. Notes with equal modification\n    times are left alone, so planning again from the same indexes yields nothing new.\n    \"\"\"\n    plan: list[Operation] = []\n    for name in sorted(set(local_index) | set(remote_index)):\n        local_mtime = local_index.get(name)\n        remote_mtime = remote_index.get(name)\n        if remote_mtime is None:\n            plan.append(Operation(name, Direction.UPLOAD, \"missing remotely\"))\n        elif local_mtime is None:\n            plan.append(Operation(name, Direction.DOWNLOAD, \"missing locally\"))\n        elif local_mtime > remote_mtime:\n            plan.append(Operation(name, Direction.UPLOAD, \"newer locally\"))\n        elif remote_mtime > local_mtime:\n            plan.append(Operation(name, Direction.DOWNLOAD, \"newer remotely\"))\n    return plan\n",
+      "tests/test_plan.py": "from notesync.sync.plan import Direction, Operation, build_plan\n\n\ndef test_copies_missing_notes_both_ways():\n    plan = build_plan({\"a.md\": 1.0}, {\"b.md\": 1.0})\n    assert plan == [\n        Operation(\"a.md\", Direction.UPLOAD, \"missing remotely\"),\n        Operation(\"b.md\", Direction.DOWNLOAD, \"missing locally\"),\n    ]\n\n\ndef test_newer_side_wins():\n    plan = build_plan({\"a.md\": 5.0, \"b.md\": 1.0}, {\"a.md\": 3.0, \"b.md\": 2.0})\n    assert [(op.name, op.direction) for op in plan] == [\n        (\"a.md\", Direction.UPLOAD),\n        (\"b.md\", Direction.DOWNLOAD),\n    ]\n\n\ndef test_equal_times_are_left_alone():\n    assert build_plan({\"a.md\": 2.0}, {\"a.md\": 2.0}) == []\n"
+    },
+    "base": {
+      "notesync/__init__.py": "",
+      "notesync/cli.py": "\"\"\"Command line entry point.\"\"\"\nfrom __future__ import annotations\n\nimport argparse\nimport sys\n\nfrom notesync.config import load_config\nfrom notesync.local import LocalNotes\nfrom notesync.store import NoteStore\nfrom notesync.sync.engine import sync\n\n\ndef main(argv: list[str] | None = None) -> int:\n    parser = argparse.ArgumentParser(prog=\"notesync\")\n    commands = parser.add_subparsers(dest=\"command\", required=True)\n    commands.add_parser(\"sync\", help=\"synchronize local notes with the remote store\")\n    args = parser.parse_args(argv)\n\n    config = load_config()\n    if args.command == \"sync\":\n        changed = sync(LocalNotes(config.notes_dir), NoteStore(config.remote_url))\n        print(f\"{changed} notes synchronized\")\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+      "notesync/config.py": "\"\"\"Reads ~/.notesync.toml.\"\"\"\nfrom __future__ import annotations\n\nimport tomllib\nfrom dataclasses import dataclass\nfrom pathlib import Path\n\n\n@dataclass(frozen=True)\nclass Config:\n    notes_dir: str\n    remote_url: str\n\n\ndef load_config(path: Path = Path.home() / \".notesync.toml\") -> Config:\n    data = tomllib.loads(path.read_text(encoding=\"utf-8\"))\n    return Config(notes_dir=data[\"notes_dir\"], remote_url=data[\"remote_url\"])\n",
+      "notesync/local.py": "\"\"\"Notes stored as Markdown files in a local directory.\"\"\"\nfrom __future__ import annotations\n\nfrom pathlib import Path\n\n\nclass LocalNotes:\n    def __init__(self, directory: str) -> None:\n        self.directory = Path(directory)\n\n    def index(self) -> dict[str, float]:\n        return {path.name: path.stat().st_mtime for path in self.directory.glob(\"*.md\")}\n\n    def read(self, name: str) -> str:\n        return (self.directory / name).read_text(encoding=\"utf-8\")\n\n    def write(self, name: str, content: str) -> None:\n        (self.directory / name).write_text(content, encoding=\"utf-8\")\n",
+      "notesync/store.py": "\"\"\"HTTP client for the remote note store.\"\"\"\nfrom __future__ import annotations\n\nimport json\nimport urllib.request\n\n\nclass NoteStore:\n    def __init__(self, base_url: str, timeout: float = 10.0) -> None:\n        self.base_url = base_url.rstrip(\"/\")\n        self.timeout = timeout\n\n    def index(self) -> dict[str, float]:\n        \"\"\"Returns note names and their modification times, in seconds since the epoch.\"\"\"\n        with urllib.request.urlopen(f\"{self.base_url}/notes\", timeout=self.timeout) as response:\n            return {item[\"name\"]: item[\"mtime\"] for item in json.load(response)}\n\n    def download(self, name: str) -> str:\n        with urllib.request.urlopen(f\"{self.base_url}/notes/{name}\", timeout=self.timeout) as response:\n            return response.read().decode(\"utf-8\")\n\n    def upload(self, name: str, content: str) -> None:\n        request = urllib.request.Request(\n            f\"{self.base_url}/notes/{name}\", data=content.encode(\"utf-8\"), method=\"PUT\"\n        )\n        urllib.request.urlopen(request, timeout=self.timeout).close()\n",
+      "notesync/sync/__init__.py": "",
+      "notesync/sync/engine.py": "\"\"\"Synchronizes a local notes directory with the remote store.\"\"\"\nfrom __future__ import annotations\n\nfrom notesync.local import LocalNotes\nfrom notesync.store import NoteStore\n\n\ndef sync(local: LocalNotes, remote: NoteStore) -> int:\n    \"\"\"Copies newer notes in both directions. Returns the number of notes changed.\"\"\"\n    changed = 0\n    local_index = local.index()\n    remote_index = remote.index()\n\n    for name, local_mtime in local_index.items():\n        remote_mtime = remote_index.get(name)\n        if remote_mtime is None or local_mtime > remote_mtime:\n            remote.upload(name, local.read(name))\n            changed += 1\n\n    for name, remote_mtime in remote_index.items():\n        local_mtime = local_index.get(name)\n        if local_mtime is None or remote_mtime > local_mtime:\n            local.write(name, remote.download(name))\n            changed += 1\n\n    return changed\n"
+    }
+  }
+}

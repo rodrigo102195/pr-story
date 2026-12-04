@@ -1,0 +1,1293 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pr-story:story:1.0.0",
+  "title": "PR Story document",
+  "description": "PR Story document",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^1\\.\\d+\\.\\d+$"
+    },
+    "generator": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "generatedAt": {
+          "type": "string"
+        },
+        "ai": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "provider": {
+                  "type": "string"
+                },
+                "model": {
+                  "type": "string"
+                },
+                "usage": {
+                  "type": "object",
+                  "properties": {
+                    "requests": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "inputTokens": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "outputTokens": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "cacheReadTokens": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "cacheWriteTokens": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "requests",
+                    "inputTokens",
+                    "outputTokens",
+                    "cacheReadTokens",
+                    "cacheWriteTokens"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "provider",
+                "model",
+                "usage"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "generatedAt",
+        "ai"
+      ],
+      "additionalProperties": false
+    },
+    "pullRequest": {
+      "type": "object",
+      "properties": {
+        "host": {
+          "type": "string",
+          "description": "Code host, e.g. github.com."
+        },
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        },
+        "number": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "author": {
+          "type": "object",
+          "properties": {
+            "login": {
+              "type": "string"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uri"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "login",
+            "url"
+          ],
+          "additionalProperties": false
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "open",
+            "closed",
+            "merged"
+          ]
+        },
+        "isDraft": {
+          "type": "boolean"
+        },
+        "baseRef": {
+          "type": "string"
+        },
+        "headRef": {
+          "type": "string"
+        },
+        "baseSha": {
+          "type": "string"
+        },
+        "headSha": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "description": "The pull request description as written by its author."
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "stats": {
+          "type": "object",
+          "properties": {
+            "commits": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "additions": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "deletions": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "changedFiles": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "commits",
+            "additions",
+            "deletions",
+            "changedFiles"
+          ],
+          "additionalProperties": false
+        },
+        "commits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sha": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "author": {
+                "type": "string"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "sha",
+              "message",
+              "author",
+              "url"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "host",
+        "owner",
+        "repo",
+        "number",
+        "title",
+        "url",
+        "author",
+        "state",
+        "isDraft",
+        "baseRef",
+        "headRef",
+        "baseSha",
+        "headSha",
+        "createdAt",
+        "updatedAt",
+        "description",
+        "labels",
+        "stats",
+        "commits"
+      ],
+      "additionalProperties": false
+    },
+    "overview": {
+      "type": "object",
+      "properties": {
+        "headline": {
+          "type": "string",
+          "minLength": 1,
+          "description": "One-line summary of the story."
+        },
+        "problem": {
+          "type": "string",
+          "description": "Markdown text (CommonMark subset; raw HTML is never rendered)."
+        },
+        "solution": {
+          "type": "string",
+          "description": "Markdown text (CommonMark subset; raw HTML is never rendered)."
+        },
+        "prerequisites": {
+          "type": "string",
+          "description": "What the reviewer should understand before reading the code."
+        },
+        "keyConcepts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "term": {
+                "type": "string"
+              },
+              "explanation": {
+                "type": "string",
+                "description": "Markdown text (CommonMark subset; raw HTML is never rendered)."
+              }
+            },
+            "required": [
+              "term",
+              "explanation"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "readingGuide": {
+          "type": "string",
+          "description": "Why the chapters are ordered the way they are."
+        }
+      },
+      "required": [
+        "headline",
+        "problem",
+        "solution",
+        "prerequisites",
+        "keyConcepts",
+        "readingGuide"
+      ],
+      "additionalProperties": false
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$",
+            "description": "Stable identifier, unique within its collection."
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "previousPath": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "added",
+              "modified",
+              "removed",
+              "renamed",
+              "context"
+            ],
+            "description": "context: an unchanged file included because the story refers to it."
+          },
+          "language": {
+            "type": "string",
+            "description": "Language hint for syntax highlighting (e.g. typescript, python, plaintext)."
+          },
+          "role": {
+            "type": "string",
+            "description": "One sentence: this file's responsibility in the change."
+          },
+          "isTest": {
+            "type": "boolean"
+          },
+          "stats": {
+            "type": "object",
+            "properties": {
+              "additions": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "deletions": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "additions",
+              "deletions"
+            ],
+            "additionalProperties": false
+          },
+          "lineSide": {
+            "type": "string",
+            "enum": [
+              "head",
+              "base"
+            ],
+            "description": "Which version line numbers refer to: head for most files, base for removed files."
+          },
+          "content": {
+            "type": "object",
+            "properties": {
+              "totalLines": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "segments": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "start": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991,
+                      "description": "Line number of the first entry in lines."
+                    },
+                    "lines": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "start",
+                    "lines"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "Embedded source. Large files may embed only the windows the story needs."
+              }
+            },
+            "required": [
+              "totalLines",
+              "segments"
+            ],
+            "additionalProperties": false
+          },
+          "diff": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "added": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "start": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        },
+                        "end": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "start",
+                        "end"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Inclusive line range, numbered on the file's lineSide."
+                    },
+                    "description": "Ranges of head lines added or changed by the pull request."
+                  },
+                  "removed": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "afterLine": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991,
+                          "description": "Head line the removed block follows (0 = before the first line)."
+                        },
+                        "baseStart": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991,
+                          "description": "Line number of the first removed line in the base version."
+                        },
+                        "lines": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "afterLine",
+                        "baseStart",
+                        "lines"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "description": "Blocks of base lines removed by the pull request."
+                  }
+                },
+                "required": [
+                  "added",
+                  "removed"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null for context files."
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Permalink to the source lines at the analyzed commit."
+              },
+              "diff": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Link to the lines in the pull request diff view."
+              }
+            },
+            "required": [
+              "source",
+              "diff"
+            ],
+            "additionalProperties": false,
+            "description": "Links back to the code host. They are plain navigation links, never fetched by the player."
+          }
+        },
+        "required": [
+          "id",
+          "path",
+          "previousPath",
+          "status",
+          "language",
+          "role",
+          "isTest",
+          "stats",
+          "lineSide",
+          "content",
+          "diff",
+          "links"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "chapters": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$",
+            "description": "Stable identifier, unique within its collection."
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "goal": {
+            "type": "string",
+            "description": "What this chapter accomplishes."
+          },
+          "whyHere": {
+            "type": "string",
+            "description": "Why this chapter appears at this point in the reading order."
+          },
+          "narrative": {
+            "type": "string",
+            "description": "Markdown text (CommonMark subset; raw HTML is never rendered)."
+          },
+          "connections": {
+            "type": "object",
+            "properties": {
+              "fromPrevious": {
+                "type": "string",
+                "description": "How this chapter builds on what came before. May be empty."
+              },
+              "toNext": {
+                "type": "string",
+                "description": "What this chapter sets up. May be empty."
+              }
+            },
+            "required": [
+              "fromPrevious",
+              "toNext"
+            ],
+            "additionalProperties": false
+          },
+          "sections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]*$",
+                  "description": "Stable identifier, unique within its collection."
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "fileId": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]*$",
+                  "description": "Stable identifier, unique within its collection."
+                },
+                "startLine": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "endLine": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "focus": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "start": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      },
+                      "end": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "required": [
+                      "start",
+                      "end"
+                    ],
+                    "additionalProperties": false,
+                    "description": "Inclusive line range, numbered on the file's lineSide."
+                  },
+                  "description": "The most important lines inside the section."
+                },
+                "explanation": {
+                  "type": "object",
+                  "properties": {
+                    "why": {
+                      "type": "string",
+                      "description": "Why this code exists and what problem it solves or prevents."
+                    },
+                    "how": {
+                      "type": "string",
+                      "description": "How it achieves that, at the level a reviewer needs. May be empty."
+                    },
+                    "decisions": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "description": "Markdown text (CommonMark subset; raw HTML is never rendered)."
+                      },
+                      "description": "Implementation decisions and the alternatives they rule out."
+                    },
+                    "interactions": {
+                      "type": "string",
+                      "description": "How this code interacts with the rest of the system. May be empty."
+                    },
+                    "assumptions": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "description": "Markdown text (CommonMark subset; raw HTML is never rendered)."
+                      },
+                      "description": "What this code relies on being true."
+                    }
+                  },
+                  "required": [
+                    "why",
+                    "how",
+                    "decisions",
+                    "interactions",
+                    "assumptions"
+                  ],
+                  "additionalProperties": false
+                },
+                "confidence": {
+                  "type": "string",
+                  "enum": [
+                    "verified",
+                    "inferred",
+                    "uncertain"
+                  ],
+                  "description": "verified: directly supported by code in this document. inferred: a reasonable reading of the code that is not proven by it. uncertain: the generator could not establish this."
+                },
+                "links": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Permalink to the source lines at the analyzed commit."
+                    },
+                    "diff": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Link to the lines in the pull request diff view."
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "diff"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Links back to the code host. They are plain navigation links, never fetched by the player."
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "fileId",
+                "startLine",
+                "endLine",
+                "focus",
+                "explanation",
+                "confidence",
+                "links"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "goal",
+          "whyHere",
+          "narrative",
+          "connections",
+          "sections"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "readingOrder": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]*$",
+        "description": "Stable identifier, unique within its collection."
+      },
+      "description": "Chapter ids in the recommended reading order."
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "fromFileId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$",
+            "description": "Stable identifier, unique within its collection."
+          },
+          "toFileId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$",
+            "description": "Stable identifier, unique within its collection."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "imports",
+              "calls",
+              "implements",
+              "extends",
+              "tests",
+              "configures",
+              "data-flow",
+              "other"
+            ]
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "fromFileId",
+          "toFileId",
+          "kind",
+          "description"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "reviewIntentions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$",
+            "description": "Stable identifier, unique within its collection."
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What the reviewer should actively verify."
+          },
+          "why": {
+            "type": "string",
+            "description": "Why the question matters."
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "correctness",
+              "edge-case",
+              "error-handling",
+              "concurrency",
+              "compatibility",
+              "security",
+              "performance",
+              "testing",
+              "conventions",
+              "other"
+            ]
+          },
+          "chapterIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*$",
+              "description": "Stable identifier, unique within its collection."
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "fileId": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]*$",
+                  "description": "Stable identifier, unique within its collection."
+                },
+                "startLine": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "endLine": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "note": {
+                  "type": "string",
+                  "description": "Why this location is relevant."
+                },
+                "links": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Permalink to the source lines at the analyzed commit."
+                    },
+                    "diff": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Link to the lines in the pull request diff view."
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "diff"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Links back to the code host. They are plain navigation links, never fetched by the player."
+                }
+              },
+              "required": [
+                "fileId",
+                "startLine",
+                "endLine",
+                "note",
+                "links"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "question",
+          "why",
+          "priority",
+          "category",
+          "chapterIds",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$",
+            "description": "Stable identifier, unique within its collection."
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "description": "Markdown text (CommonMark subset; raw HTML is never rendered)."
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "inferred",
+              "uncertain"
+            ],
+            "description": "verified: directly supported by code in this document. inferred: a reasonable reading of the code that is not proven by it. uncertain: the generator could not establish this."
+          },
+          "mitigation": {
+            "type": "string",
+            "description": "Existing or suggested mitigation. May be empty."
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "fileId": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]*$",
+                  "description": "Stable identifier, unique within its collection."
+                },
+                "startLine": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "endLine": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "note": {
+                  "type": "string",
+                  "description": "Why this location is relevant."
+                },
+                "links": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Permalink to the source lines at the analyzed commit."
+                    },
+                    "diff": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Link to the lines in the pull request diff view."
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "diff"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Links back to the code host. They are plain navigation links, never fetched by the player."
+                }
+              },
+              "required": [
+                "fileId",
+                "startLine",
+                "endLine",
+                "note",
+                "links"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "description",
+          "severity",
+          "confidence",
+          "mitigation",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "testing": {
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string",
+          "description": "Markdown text (CommonMark subset; raw HTML is never rendered)."
+        },
+        "behaviors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "behavior": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "covered",
+                  "partial",
+                  "missing",
+                  "unknown"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "fileId": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]*$",
+                      "description": "Stable identifier, unique within its collection."
+                    },
+                    "startLine": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "endLine": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "note": {
+                      "type": "string",
+                      "description": "Why this location is relevant."
+                    },
+                    "links": {
+                      "type": "object",
+                      "properties": {
+                        "source": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "uri"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "Permalink to the source lines at the analyzed commit."
+                        },
+                        "diff": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "uri"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "Link to the lines in the pull request diff view."
+                        }
+                      },
+                      "required": [
+                        "source",
+                        "diff"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Links back to the code host. They are plain navigation links, never fetched by the player."
+                    }
+                  },
+                  "required": [
+                    "fileId",
+                    "startLine",
+                    "endLine",
+                    "note",
+                    "links"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "behavior",
+              "status",
+              "evidence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Markdown text (CommonMark subset; raw HTML is never rendered)."
+          }
+        }
+      },
+      "required": [
+        "summary",
+        "behaviors",
+        "gaps"
+      ],
+      "additionalProperties": false
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "statement": {
+            "type": "string",
+            "description": "Markdown text (CommonMark subset; raw HTML is never rendered)."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "assumption",
+              "unverified",
+              "question",
+              "context-limit"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "description": "Markdown text (CommonMark subset; raw HTML is never rendered)."
+          }
+        },
+        "required": [
+          "statement",
+          "kind",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "quality": {
+      "type": "object",
+      "properties": {
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "pass",
+                  "warn",
+                  "fail"
+                ]
+              },
+              "detail": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "status",
+              "detail"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "checks"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "generator",
+    "pullRequest",
+    "overview",
+    "files",
+    "chapters",
+    "readingOrder",
+    "relationships",
+    "reviewIntentions",
+    "risks",
+    "testing",
+    "uncertainties",
+    "quality"
+  ],
+  "additionalProperties": false
+}

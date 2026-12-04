@@ -1,0 +1,92 @@
+{
+  "ref": {
+    "host": "github.com",
+    "owner": "example-org",
+    "repo": "hookshot",
+    "number": 142
+  },
+  "pullRequest": {
+    "number": 142,
+    "title": "Retry failed webhook deliveries with exponential backoff",
+    "body": "Receivers sometimes return 503 or drop the connection during deploys, and today a single failure sends the event straight to the dead-letter queue. Operators then replay those events by hand.\n\nThis adds a retry loop to delivery:\n\n- exponential backoff with full jitter, configurable under `delivery.retry`\n- `Retry-After` is honoured (capped at `maxDelayMs`)\n- only transient statuses are retried; everything else fails fast\n- dead letters now record the number of attempts and the last status\n- workers abort pending retries on shutdown and release the job\n\nDefaults: 5 attempts, 500 ms base delay, 60 s cap.",
+    "html_url": "https://github.com/example-org/hookshot/pull/142",
+    "state": "open",
+    "merged_at": null,
+    "draft": false,
+    "user": {
+      "login": "dev-avery",
+      "html_url": "https://github.com/dev-avery"
+    },
+    "created_at": "2026-11-18T10:24:00Z",
+    "updated_at": "2026-11-19T16:02:00Z",
+    "labels": [
+      {
+        "name": "reliability"
+      },
+      {
+        "name": "delivery"
+      }
+    ],
+    "commits": 3,
+    "base": {
+      "ref": "main",
+      "sha": "5d0c1b7e2a9f4c3d8e6b1a0f9c8d7e6b5a4c3d2e"
+    },
+    "head": {
+      "ref": "feat/delivery-retries",
+      "sha": "9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b"
+    }
+  },
+  "commits": [
+    {
+      "sha": "1f2e3d4c5b6a79881f2e3d4c5b6a79881f2e3d4c",
+      "commit": {
+        "message": "Add retry configuration and retry policy",
+        "author": {
+          "name": "Avery"
+        }
+      },
+      "author": {
+        "login": "dev-avery"
+      }
+    },
+    {
+      "sha": "2a3b4c5d6e7f80912a3b4c5d6e7f80912a3b4c5d",
+      "commit": {
+        "message": "Retry deliveries and record attempts in dead letters",
+        "author": {
+          "name": "Avery"
+        }
+      },
+      "author": {
+        "login": "dev-avery"
+      }
+    },
+    {
+      "sha": "9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b",
+      "commit": {
+        "message": "Abort pending retries when the worker stops",
+        "author": {
+          "name": "Avery"
+        }
+      },
+      "author": {
+        "login": "dev-avery"
+      }
+    }
+  ],
+  "extraTree": [
+    "README.md",
+    "package.json",
+    "src/config/load.ts",
+    "src/index.ts",
+    "src/metrics.ts",
+    "src/queue/redis-queue.ts",
+    "src/server.ts",
+    "src/storage/dead-letters.ts",
+    "src/webhooks/registry.ts",
+    "src/webhooks/signature.ts",
+    "test/webhooks/signature.test.ts",
+    "tsconfig.json"
+  ]
+}

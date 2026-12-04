@@ -1,0 +1,21 @@
+{
+  "understanding": "The pull request replaces single-shot webhook delivery with a retry loop driven by a new retry policy and configuration, records attempt details in dead letters, and lets workers abort pending retries on shutdown.",
+  "requests": [
+    {
+      "path": "src/index.ts",
+      "reason": "See how many workers run and how stop() is triggered, to judge shutdown and concurrency."
+    },
+    {
+      "path": "src/queue/redis-queue.ts",
+      "reason": "Find the visibility timeout of the queue implementation, which bounds how long a retrying job can stay invisible."
+    },
+    {
+      "path": "src/storage/dead-letters.ts",
+      "reason": "Check whether the dead-letter store persists the new attempts and lastStatus fields."
+    },
+    {
+      "path": "src/queue/job-queue.ts",
+      "reason": "Confirm release() semantics."
+    }
+  ]
+}

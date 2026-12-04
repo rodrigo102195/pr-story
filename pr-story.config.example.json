@@ -1,0 +1,26 @@
+{
+  "ai": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "effort": "high"
+  },
+  "github": {
+    "tokenEnv": ["GITHUB_TOKEN", "GH_TOKEN"],
+    "useGhCli": true
+  },
+  "analysis": {
+    "includeTests": true,
+    "includeRelatedFiles": true,
+    "contextExpansion": true,
+    "verify": true,
+    "maxContextTokens": 300000,
+    "exclude": ["**/package-lock.json", "**/*.lock", "**/dist/**", "**/generated/**"],
+    "instructions": ""
+  },
+  "output": {
+    "directory": "./pr-story-output",
+    "fileName": "pr-story-{number}.html",
+    "writeJson": true,
+    "open": false
+  }
+}

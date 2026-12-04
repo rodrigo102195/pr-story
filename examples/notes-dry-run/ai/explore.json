@@ -1,0 +1,4 @@
+{
+  "understanding": "The pull request separates deciding what to sync from doing it, so the CLI can print a plan without executing it.",
+  "requests": []
+}

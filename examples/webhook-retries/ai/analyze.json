@@ -1,0 +1,192 @@
+{
+  "objective": {
+    "problem": "A single failed HTTP attempt (a 503 during a receiver deploy, a dropped connection) sends a webhook event straight to the dead-letter queue, and operators replay those events by hand.",
+    "behaviorChange": "Deliveries are now retried with exponential backoff and jitter, honouring Retry-After, for transient statuses and network errors. Only after the configured number of attempts does an event reach the dead-letter queue, which now records the attempt count and last status. Workers abort pending retries on shutdown and release the job.",
+    "motivation": "Stated in the description: reduce manual replays caused by transient receiver failures.",
+    "prerequisites": [
+      "The queue is at-least-once with a visibility timeout (job-queue.ts).",
+      "Each DeliveryWorker processes one job at a time; index.ts starts four.",
+      "Full-jitter backoff and the Retry-After header."
+    ]
+  },
+  "architecture": {
+    "summary": "index.ts starts four DeliveryWorkers that pull jobs from a JobQueue and call deliver(). deliver() posts through an HttpClient and, on failure, now asks a pure retry policy what to do next; when it gives up, it writes a dead letter.",
+    "components": [
+      {
+        "path": "src/config/schema.ts",
+        "responsibility": "Typed configuration with defaults; gains delivery.retry.",
+        "changed": true
+      },
+      {
+        "path": "src/delivery/retry-policy.ts",
+        "responsibility": "Pure decision logic: whether to retry and how long to wait.",
+        "changed": true
+      },
+      {
+        "path": "src/delivery/deliver.ts",
+        "responsibility": "One delivery: the attempt loop, sleeping between attempts, dead-lettering.",
+        "changed": true
+      },
+      {
+        "path": "src/delivery/dead-letter.ts",
+        "responsibility": "Stores undeliverable events with failure details.",
+        "changed": true
+      },
+      {
+        "path": "src/queue/worker.ts",
+        "responsibility": "Queue consumer; passes a shutdown signal and releases jobs on abort.",
+        "changed": true
+      },
+      {
+        "path": "src/queue/job-queue.ts",
+        "responsibility": "At-least-once queue contract with visibility timeout and release().",
+        "changed": false
+      },
+      {
+        "path": "src/http/client.ts",
+        "responsibility": "fetch-based POST with timeout and external abort signal.",
+        "changed": false
+      },
+      {
+        "path": "src/index.ts",
+        "responsibility": "Process entry point: four workers, SIGTERM stops them.",
+        "changed": false
+      }
+    ],
+    "flows": [
+      {
+        "name": "Delivery with retries",
+        "steps": [
+          "worker takes a job",
+          "deliver posts the event",
+          "non-2xx or network error becomes an AttemptOutcome",
+          "decideRetry returns retry with a delay or give up",
+          "sleep, then the next attempt; or push a dead letter",
+          "worker completes the job"
+        ]
+      },
+      {
+        "name": "Shutdown",
+        "steps": [
+          "SIGTERM calls stop() on each worker",
+          "stop() aborts the worker's signal",
+          "the in-flight request or the pending sleep rejects",
+          "deliver rethrows because the signal is aborted",
+          "the worker releases the job"
+        ]
+      }
+    ],
+    "conventions": [
+      "Dependencies are injected for testability (sleep and random now join http and deadLetters).",
+      "Configuration is validated with zod and every field has a default."
+    ]
+  },
+  "dependencies": [
+    {
+      "from": "src/delivery/deliver.ts",
+      "to": "src/delivery/retry-policy.ts",
+      "kind": "calls",
+      "description": "deliver asks decideRetry after every failed attempt."
+    },
+    {
+      "from": "src/delivery/retry-policy.ts",
+      "to": "src/config/schema.ts",
+      "kind": "imports",
+      "description": "The policy reads RetryConfig."
+    },
+    {
+      "from": "src/delivery/deliver.ts",
+      "to": "src/delivery/dead-letter.ts",
+      "kind": "calls",
+      "description": "Gives up by pushing FailureDetails."
+    },
+    {
+      "from": "src/queue/worker.ts",
+      "to": "src/delivery/deliver.ts",
+      "kind": "calls",
+      "description": "Passes DeliveryDeps with the shutdown signal."
+    },
+    {
+      "from": "src/queue/worker.ts",
+      "to": "src/queue/job-queue.ts",
+      "kind": "calls",
+      "description": "complete() on success or failure, release() on abort."
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/queue/worker.ts",
+      "kind": "calls",
+      "description": "Creates four workers and stops them on SIGTERM."
+    },
+    {
+      "from": "src/delivery/deliver.ts",
+      "to": "src/http/client.ts",
+      "kind": "calls",
+      "description": "post() with the shutdown signal."
+    }
+  ],
+  "readingPlan": [
+    {
+      "title": "The retry contract",
+      "goal": "Configuration and defaults",
+      "paths": [
+        "src/config/schema.ts"
+      ],
+      "rationale": "Every later decision reads these fields."
+    },
+    {
+      "title": "Deciding whether and how long to wait",
+      "goal": "The pure policy",
+      "paths": [
+        "src/delivery/retry-policy.ts"
+      ],
+      "rationale": "The loop is easy to read once its decisions are understood in isolation."
+    },
+    {
+      "title": "The delivery loop",
+      "goal": "Attempts, sleeping, giving up",
+      "paths": [
+        "src/delivery/deliver.ts",
+        "src/http/client.ts"
+      ],
+      "rationale": "Consumes the policy; the core behavior change."
+    },
+    {
+      "title": "When retries run out",
+      "goal": "Richer dead letters",
+      "paths": [
+        "src/delivery/dead-letter.ts"
+      ],
+      "rationale": "The end state of the loop."
+    },
+    {
+      "title": "Stopping cleanly mid-retry",
+      "goal": "Shutdown semantics",
+      "paths": [
+        "src/queue/worker.ts",
+        "src/queue/job-queue.ts",
+        "src/index.ts"
+      ],
+      "rationale": "Only meaningful once the loop can wait for minutes."
+    },
+    {
+      "title": "What the tests prove",
+      "goal": "Evidence",
+      "paths": [
+        "test/delivery/retry-policy.test.ts",
+        "test/delivery/deliver.test.ts"
+      ],
+      "rationale": "Tests read best as confirmation of behavior already explained."
+    }
+  ],
+  "openQuestions": [
+    {
+      "question": "What is the queue's visibility timeout?",
+      "why": "A job retrying longer than it becomes visible to another worker and may be delivered twice concurrently."
+    },
+    {
+      "question": "Do dead-letter store implementations persist the new fields?",
+      "why": "src/storage/dead-letters.ts was not available."
+    }
+  ]
+}

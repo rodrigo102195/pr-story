@@ -1,0 +1,1029 @@
+{
+  "schemaVersion": "1.0.0",
+  "generator": {
+    "name": "pr-story",
+    "version": "0.1.0",
+    "generatedAt": "2026-12-01T12:00:00.000Z",
+    "ai": {
+      "provider": "fixture",
+      "model": "recorded example",
+      "usage": {
+        "requests": 4,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      }
+    }
+  },
+  "pullRequest": {
+    "host": "github.com",
+    "owner": "example-org",
+    "repo": "notesync",
+    "number": 57,
+    "title": "Add --dry-run to notesync sync",
+    "url": "https://github.com/example-org/notesync/pull/57",
+    "author": {
+      "login": "dev-sam",
+      "url": "https://github.com/dev-sam"
+    },
+    "state": "merged",
+    "isDraft": false,
+    "baseRef": "main",
+    "headRef": "dry-run",
+    "baseSha": "c0ffee11c0ffee11c0ffee11c0ffee11c0ffee11",
+    "headSha": "d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea",
+    "createdAt": "2026-09-29T14:40:00Z",
+    "updatedAt": "2026-10-02T09:12:00Z",
+    "description": "Users asked to see what `notesync sync` will do before it overwrites anything.\n\nThis splits the sync into planning and execution so the plan can be printed without being executed, and adds `--dry-run`. The output now lists every operation in both modes.",
+    "labels": [
+      "cli"
+    ],
+    "stats": {
+      "commits": 2,
+      "additions": 86,
+      "deletions": 19,
+      "changedFiles": 4
+    },
+    "commits": [
+      {
+        "sha": "aa11bb22cc33dd44ee55ff66aa11bb22cc33dd44",
+        "message": "Extract sync planning into build_plan",
+        "author": "dev-sam",
+        "url": null
+      },
+      {
+        "sha": "d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea",
+        "message": "Add --dry-run and print planned operations",
+        "author": "dev-sam",
+        "url": null
+      }
+    ]
+  },
+  "overview": {
+    "headline": "`notesync sync --dry-run` shows what a sync would change, by splitting synchronization into a pure plan and its execution.",
+    "problem": "`sync` compared and copied in the same loop, so the only way to learn what it would do was to let it do it. Users asked for a preview before anything is overwritten.",
+    "solution": "Planning moves into a pure function, `build_plan`, which turns the two indexes into a list of `Operation` values. `sync()` either returns that list (dry run) or executes it and returns it, and the CLI prints it in both cases. Previewing becomes a matter of not executing.",
+    "prerequisites": "Synchronization is decided by modification times only: whichever side has the newer `mtime` for a note wins. Nothing else (content, hashes, history) is compared.",
+    "keyConcepts": [
+      {
+        "term": "Plan / execute split",
+        "explanation": "Compute the full list of intended actions as data first, then perform them. The data can be shown, tested and skipped."
+      }
+    ],
+    "readingGuide": "Start with the plan because it is the new abstraction and it is pure. Then see how the engine uses it, then the flag that exposes it. The last chapter checks the tests and one thing the plan cannot see."
+  },
+  "files": [
+    {
+      "id": "notesync-cli-py",
+      "path": "notesync/cli.py",
+      "previousPath": null,
+      "status": "modified",
+      "language": "python",
+      "role": "Adds `--dry-run` and prints every planned or performed operation.",
+      "isTest": false,
+      "stats": {
+        "additions": 11,
+        "deletions": 3
+      },
+      "lineSide": "head",
+      "content": {
+        "totalLines": 35,
+        "segments": [
+          {
+            "start": 1,
+            "lines": [
+              "\"\"\"Command line entry point.\"\"\"",
+              "from __future__ import annotations",
+              "",
+              "import argparse",
+              "import sys",
+              "",
+              "from notesync.config import load_config",
+              "from notesync.local import LocalNotes",
+              "from notesync.store import NoteStore",
+              "from notesync.sync.engine import sync",
+              "",
+              "",
+              "def main(argv: list[str] | None = None) -> int:",
+              "    parser = argparse.ArgumentParser(prog=\"notesync\")",
+              "    commands = parser.add_subparsers(dest=\"command\", required=True)",
+              "    sync_parser = commands.add_parser(\"sync\", help=\"synchronize local notes with the remote store\")",
+              "    sync_parser.add_argument(",
+              "        \"--dry-run\",",
+              "        action=\"store_true\",",
+              "        help=\"show what would change without uploading or downloading anything\",",
+              "    )",
+              "    args = parser.parse_args(argv)",
+              "",
+              "    config = load_config()",
+              "    if args.command == \"sync\":",
+              "        operations = sync(LocalNotes(config.notes_dir), NoteStore(config.remote_url), dry_run=args.dry_run)",
+              "        for operation in operations:",
+              "            print(f\"{operation.direction.value:>8}  {operation.name}  ({operation.reason})\")",
+              "        verb = \"would change\" if args.dry_run else \"changed\"",
+              "        print(f\"{len(operations)} notes {verb}\")",
+              "    return 0",
+              "",
+              "",
+              "if __name__ == \"__main__\":",
+              "    sys.exit(main())"
+            ]
+          }
+        ]
+      },
+      "diff": {
+        "added": [
+          {
+            "start": 16,
+            "end": 21
+          },
+          {
+            "start": 26,
+            "end": 30
+          }
+        ],
+        "removed": [
+          {
+            "afterLine": 15,
+            "baseStart": 16,
+            "lines": [
+              "    commands.add_parser(\"sync\", help=\"synchronize local notes with the remote store\")"
+            ]
+          },
+          {
+            "afterLine": 25,
+            "baseStart": 21,
+            "lines": [
+              "        changed = sync(LocalNotes(config.notes_dir), NoteStore(config.remote_url))",
+              "        print(f\"{changed} notes synchronized\")"
+            ]
+          }
+        ]
+      },
+      "links": {
+        "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/cli.py",
+        "diff": "https://github.com/example-org/notesync/pull/57/files#diff-6ddd6d3744195216b7a3e16eacb935f868b8e5af575ac6e59df7f2fb415cba71"
+      }
+    },
+    {
+      "id": "notesync-sync-engine-py",
+      "path": "notesync/sync/engine.py",
+      "previousPath": null,
+      "status": "modified",
+      "language": "python",
+      "role": "Now executes a plan, or returns it unexecuted in a dry run.",
+      "isTest": false,
+      "stats": {
+        "additions": 16,
+        "deletions": 16
+      },
+      "lineSide": "head",
+      "content": {
+        "totalLines": 26,
+        "segments": [
+          {
+            "start": 1,
+            "lines": [
+              "\"\"\"Synchronizes a local notes directory with the remote store.\"\"\"",
+              "from __future__ import annotations",
+              "",
+              "from notesync.local import LocalNotes",
+              "from notesync.store import NoteStore",
+              "from notesync.sync.plan import Direction, Operation, build_plan",
+              "",
+              "",
+              "def sync(local: LocalNotes, remote: NoteStore, dry_run: bool = False) -> list[Operation]:",
+              "    \"\"\"Brings both sides up to date and returns the operations performed.",
+              "",
+              "    With dry_run=True nothing is uploaded or downloaded; the planned operations are returned.",
+              "    \"\"\"",
+              "    plan = build_plan(local.index(), remote.index())",
+              "    if dry_run:",
+              "        return plan",
+              "    for operation in plan:",
+              "        execute(operation, local, remote)",
+              "    return plan",
+              "",
+              "",
+              "def execute(operation: Operation, local: LocalNotes, remote: NoteStore) -> None:",
+              "    if operation.direction is Direction.UPLOAD:",
+              "        remote.upload(operation.name, local.read(operation.name))",
+              "    else:",
+              "        local.write(operation.name, remote.download(operation.name))"
+            ]
+          }
+        ]
+      },
+      "diff": {
+        "added": [
+          {
+            "start": 6,
+            "end": 6
+          },
+          {
+            "start": 9,
+            "end": 10
+          },
+          {
+            "start": 12,
+            "end": 19
+          },
+          {
+            "start": 22,
+            "end": 26
+          }
+        ],
+        "removed": [
+          {
+            "afterLine": 8,
+            "baseStart": 8,
+            "lines": [
+              "def sync(local: LocalNotes, remote: NoteStore) -> int:",
+              "    \"\"\"Copies newer notes in both directions. Returns the number of notes changed.\"\"\"",
+              "    changed = 0",
+              "    local_index = local.index()",
+              "    remote_index = remote.index()"
+            ]
+          },
+          {
+            "afterLine": 11,
+            "baseStart": 14,
+            "lines": [
+              "    for name, local_mtime in local_index.items():",
+              "        remote_mtime = remote_index.get(name)",
+              "        if remote_mtime is None or local_mtime > remote_mtime:",
+              "            remote.upload(name, local.read(name))",
+              "            changed += 1"
+            ]
+          },
+          {
+            "afterLine": 20,
+            "baseStart": 20,
+            "lines": [
+              "    for name, remote_mtime in remote_index.items():",
+              "        local_mtime = local_index.get(name)",
+              "        if local_mtime is None or remote_mtime > local_mtime:",
+              "            local.write(name, remote.download(name))",
+              "            changed += 1"
+            ]
+          },
+          {
+            "afterLine": 21,
+            "baseStart": 26,
+            "lines": [
+              "    return changed"
+            ]
+          }
+        ]
+      },
+      "links": {
+        "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/engine.py",
+        "diff": "https://github.com/example-org/notesync/pull/57/files#diff-4bb4ffa5d2d44df50b0ccfd7e23fe09f61c9f596ff454ca71dae2e8d6b448ed5"
+      }
+    },
+    {
+      "id": "notesync-sync-plan-py",
+      "path": "notesync/sync/plan.py",
+      "previousPath": null,
+      "status": "added",
+      "language": "python",
+      "role": "New. Decides which notes to upload or download, without side effects.",
+      "isTest": false,
+      "stats": {
+        "additions": 38,
+        "deletions": 0
+      },
+      "lineSide": "head",
+      "content": {
+        "totalLines": 38,
+        "segments": [
+          {
+            "start": 1,
+            "lines": [
+              "\"\"\"Decides what a sync would change, without touching either side.\"\"\"",
+              "from __future__ import annotations",
+              "",
+              "from dataclasses import dataclass",
+              "from enum import Enum",
+              "",
+              "",
+              "class Direction(Enum):",
+              "    UPLOAD = \"upload\"",
+              "    DOWNLOAD = \"download\"",
+              "",
+              "",
+              "@dataclass(frozen=True)",
+              "class Operation:",
+              "    name: str",
+              "    direction: Direction",
+              "    reason: str",
+              "",
+              "",
+              "def build_plan(local_index: dict[str, float], remote_index: dict[str, float]) -> list[Operation]:",
+              "    \"\"\"Returns the operations that bring both sides up to date, sorted by note name.",
+              "",
+              "    A note is copied from the side where it is newer. Notes with equal modification",
+              "    times are left alone, so planning again from the same indexes yields nothing new.",
+              "    \"\"\"",
+              "    plan: list[Operation] = []",
+              "    for name in sorted(set(local_index) | set(remote_index)):",
+              "        local_mtime = local_index.get(name)",
+              "        remote_mtime = remote_index.get(name)",
+              "        if remote_mtime is None:",
+              "            plan.append(Operation(name, Direction.UPLOAD, \"missing remotely\"))",
+              "        elif local_mtime is None:",
+              "            plan.append(Operation(name, Direction.DOWNLOAD, \"missing locally\"))",
+              "        elif local_mtime > remote_mtime:",
+              "            plan.append(Operation(name, Direction.UPLOAD, \"newer locally\"))",
+              "        elif remote_mtime > local_mtime:",
+              "            plan.append(Operation(name, Direction.DOWNLOAD, \"newer remotely\"))",
+              "    return plan"
+            ]
+          }
+        ]
+      },
+      "diff": {
+        "added": [
+          {
+            "start": 1,
+            "end": 38
+          }
+        ],
+        "removed": []
+      },
+      "links": {
+        "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/plan.py",
+        "diff": "https://github.com/example-org/notesync/pull/57/files#diff-8643b534d46d655fc4edc17b454454d86cb9b4da0f439aa0f5fdff73ec5613eb"
+      }
+    },
+    {
+      "id": "tests-test-plan-py",
+      "path": "tests/test_plan.py",
+      "previousPath": null,
+      "status": "added",
+      "language": "python",
+      "role": "New. Unit tests for the planning rules.",
+      "isTest": true,
+      "stats": {
+        "additions": 21,
+        "deletions": 0
+      },
+      "lineSide": "head",
+      "content": {
+        "totalLines": 21,
+        "segments": [
+          {
+            "start": 1,
+            "lines": [
+              "from notesync.sync.plan import Direction, Operation, build_plan",
+              "",
+              "",
+              "def test_copies_missing_notes_both_ways():",
+              "    plan = build_plan({\"a.md\": 1.0}, {\"b.md\": 1.0})",
+              "    assert plan == [",
+              "        Operation(\"a.md\", Direction.UPLOAD, \"missing remotely\"),",
+              "        Operation(\"b.md\", Direction.DOWNLOAD, \"missing locally\"),",
+              "    ]",
+              "",
+              "",
+              "def test_newer_side_wins():",
+              "    plan = build_plan({\"a.md\": 5.0, \"b.md\": 1.0}, {\"a.md\": 3.0, \"b.md\": 2.0})",
+              "    assert [(op.name, op.direction) for op in plan] == [",
+              "        (\"a.md\", Direction.UPLOAD),",
+              "        (\"b.md\", Direction.DOWNLOAD),",
+              "    ]",
+              "",
+              "",
+              "def test_equal_times_are_left_alone():",
+              "    assert build_plan({\"a.md\": 2.0}, {\"a.md\": 2.0}) == []"
+            ]
+          }
+        ]
+      },
+      "diff": {
+        "added": [
+          {
+            "start": 1,
+            "end": 21
+          }
+        ],
+        "removed": []
+      },
+      "links": {
+        "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/tests/test_plan.py",
+        "diff": "https://github.com/example-org/notesync/pull/57/files#diff-4cbb88c142ff7e69568d1ca43c04a387db25737ae1207d5b5679290c25e16fa1"
+      }
+    },
+    {
+      "id": "notesync-local-py",
+      "path": "notesync/local.py",
+      "previousPath": null,
+      "status": "context",
+      "language": "python",
+      "role": "Unchanged. Its `write` determines the local modification time after a download.",
+      "isTest": false,
+      "stats": {
+        "additions": 0,
+        "deletions": 0
+      },
+      "lineSide": "head",
+      "content": {
+        "totalLines": 18,
+        "segments": [
+          {
+            "start": 1,
+            "lines": [
+              "\"\"\"Notes stored as Markdown files in a local directory.\"\"\"",
+              "from __future__ import annotations",
+              "",
+              "from pathlib import Path",
+              "",
+              "",
+              "class LocalNotes:",
+              "    def __init__(self, directory: str) -> None:",
+              "        self.directory = Path(directory)",
+              "",
+              "    def index(self) -> dict[str, float]:",
+              "        return {path.name: path.stat().st_mtime for path in self.directory.glob(\"*.md\")}",
+              "",
+              "    def read(self, name: str) -> str:",
+              "        return (self.directory / name).read_text(encoding=\"utf-8\")",
+              "",
+              "    def write(self, name: str, content: str) -> None:",
+              "        (self.directory / name).write_text(content, encoding=\"utf-8\")"
+            ]
+          }
+        ]
+      },
+      "diff": null,
+      "links": {
+        "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/local.py",
+        "diff": null
+      }
+    }
+  ],
+  "chapters": [
+    {
+      "id": "planning",
+      "title": "A plan you can look at",
+      "goal": "Express a sync as a list of operations before anything is changed.",
+      "whyHere": "Everything else in the change consumes this list.",
+      "narrative": "The old engine interleaved comparing and copying. The new module only compares: given the two indexes, it returns one `Operation` per note that needs to move, with a direction and a human-readable reason. Because it has no access to either side, it cannot change anything, which is exactly the guarantee a dry run needs.",
+      "connections": {
+        "fromPrevious": "",
+        "toNext": "Next: how `sync()` uses the plan."
+      },
+      "sections": [
+        {
+          "id": "operation-type",
+          "title": "Operations as values",
+          "fileId": "notesync-sync-plan-py",
+          "startLine": 8,
+          "endLine": 17,
+          "focus": [
+            {
+              "start": 13,
+              "end": 17
+            }
+          ],
+          "explanation": {
+            "why": "Gives the plan a concrete, printable and comparable shape, so the CLI can show it and tests can assert on it with `==`.",
+            "how": "",
+            "decisions": [
+              "A frozen dataclass makes operations immutable and gives equality for free.",
+              "`reason` is stored for display rather than recomputed by the CLI."
+            ],
+            "interactions": "Produced by `build_plan`, consumed by `execute` and printed by the CLI.",
+            "assumptions": []
+          },
+          "confidence": "verified",
+          "links": {
+            "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/plan.py#L8-L17",
+            "diff": "https://github.com/example-org/notesync/pull/57/files#diff-8643b534d46d655fc4edc17b454454d86cb9b4da0f439aa0f5fdff73ec5613ebR8-R17"
+          }
+        },
+        {
+          "id": "build-plan",
+          "title": "The planning rules",
+          "fileId": "notesync-sync-plan-py",
+          "startLine": 20,
+          "endLine": 38,
+          "focus": [
+            {
+              "start": 27,
+              "end": 37
+            }
+          ],
+          "explanation": {
+            "why": "Moves every synchronization decision into one function with no side effects, so the same decisions drive both the dry run and the real run.",
+            "how": "It walks the union of names in sorted order: missing on one side means copy it there; otherwise the newer `mtime` wins and equal times mean nothing to do.",
+            "decisions": [
+              "Sorting by name makes the output stable and readable; the old code did all uploads before all downloads.",
+              "Equal modification times produce no operation, so a plan built from unchanged indexes is empty."
+            ],
+            "interactions": "Reads the dictionaries returned by `LocalNotes.index` and `NoteStore.index`.",
+            "assumptions": [
+              "Local and remote modification times are comparable."
+            ]
+          },
+          "confidence": "inferred",
+          "links": {
+            "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/plan.py#L20-L38",
+            "diff": "https://github.com/example-org/notesync/pull/57/files#diff-8643b534d46d655fc4edc17b454454d86cb9b4da0f439aa0f5fdff73ec5613ebR20-R38"
+          }
+        }
+      ]
+    },
+    {
+      "id": "execution",
+      "title": "Running the plan, or not",
+      "goal": "Execute a plan, or return it untouched for a dry run.",
+      "whyHere": "With the plan understood, the engine is a short consumer of it.",
+      "narrative": "`sync()` now has the same two reads as before (both indexes), then either stops or executes each operation in order. Its return type changes from a count to the list of operations, so callers get the details and can still compute the count.",
+      "connections": {
+        "fromPrevious": "The engine calls `build_plan` with both indexes.",
+        "toNext": ""
+      },
+      "sections": [
+        {
+          "id": "sync-entry",
+          "title": "Dry run is an early return",
+          "fileId": "notesync-sync-engine-py",
+          "startLine": 9,
+          "endLine": 19,
+          "focus": [
+            {
+              "start": 14,
+              "end": 16
+            }
+          ],
+          "explanation": {
+            "why": "Makes the dry run trivially safe: the only difference between the two modes is whether the loop runs.",
+            "how": "",
+            "decisions": [
+              "Both indexes are still read in a dry run, so it still contacts the remote store.",
+              "The return type changes from `int` to `list[Operation]`."
+            ],
+            "interactions": "Called by the CLI, which passes `dry_run`.",
+            "assumptions": []
+          },
+          "confidence": "verified",
+          "links": {
+            "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/engine.py#L9-L19",
+            "diff": "https://github.com/example-org/notesync/pull/57/files#diff-4bb4ffa5d2d44df50b0ccfd7e23fe09f61c9f596ff454ca71dae2e8d6b448ed5R9-R19"
+          }
+        },
+        {
+          "id": "execute-op",
+          "title": "One operation, one transfer",
+          "fileId": "notesync-sync-engine-py",
+          "startLine": 22,
+          "endLine": 26,
+          "focus": [
+            {
+              "start": 23,
+              "end": 26
+            }
+          ],
+          "explanation": {
+            "why": "Keeps the side effects in one small function, separate from the decision of what to do.",
+            "how": "",
+            "decisions": [],
+            "interactions": "Uses `NoteStore.upload`/`download` and `LocalNotes.read`/`write`.",
+            "assumptions": [
+              "Operations are independent, so executing them in sorted order is safe."
+            ]
+          },
+          "confidence": "inferred",
+          "links": {
+            "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/engine.py#L22-L26",
+            "diff": "https://github.com/example-org/notesync/pull/57/files#diff-4bb4ffa5d2d44df50b0ccfd7e23fe09f61c9f596ff454ca71dae2e8d6b448ed5R22-R26"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cli",
+      "title": "The --dry-run flag",
+      "goal": "Expose the preview to users and show what happened in both modes.",
+      "whyHere": "The flag is the last link: it only forwards a boolean and prints the returned plan.",
+      "narrative": "The flag is scoped to the `sync` subcommand. The output changes for every user: instead of a single count, each operation is printed, followed by a count whose verb depends on the mode.",
+      "connections": {
+        "fromPrevious": "The CLI passes `dry_run` to `sync()` and prints what it returns.",
+        "toNext": ""
+      },
+      "sections": [
+        {
+          "id": "flag",
+          "title": "Declaring the flag",
+          "fileId": "notesync-cli-py",
+          "startLine": 16,
+          "endLine": 21,
+          "focus": [
+            {
+              "start": 17,
+              "end": 21
+            }
+          ],
+          "explanation": {
+            "why": "Makes the preview discoverable in `--help` and keeps it specific to `sync`.",
+            "how": "",
+            "decisions": [],
+            "interactions": "",
+            "assumptions": []
+          },
+          "confidence": "verified",
+          "links": {
+            "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/cli.py#L16-L21",
+            "diff": "https://github.com/example-org/notesync/pull/57/files#diff-6ddd6d3744195216b7a3e16eacb935f868b8e5af575ac6e59df7f2fb415cba71R16-R21"
+          }
+        },
+        {
+          "id": "output",
+          "title": "Printing operations in both modes",
+          "fileId": "notesync-cli-py",
+          "startLine": 25,
+          "endLine": 30,
+          "focus": [
+            {
+              "start": 26,
+              "end": 30
+            }
+          ],
+          "explanation": {
+            "why": "Shows users exactly which notes moved (or would move) and why.",
+            "how": "Lines are printed after `sync()` returns, in plan order.",
+            "decisions": [
+              "The same output format is used for both modes, so a dry run looks like the real thing minus the effects."
+            ],
+            "interactions": "Depends on `sync()` returning the plan.",
+            "assumptions": [
+              "Users do not parse the old single-line output in scripts."
+            ]
+          },
+          "confidence": "inferred",
+          "links": {
+            "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/cli.py#L25-L30",
+            "diff": "https://github.com/example-org/notesync/pull/57/files#diff-6ddd6d3744195216b7a3e16eacb935f868b8e5af575ac6e59df7f2fb415cba71R25-R30"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "title": "Evidence and blind spots",
+      "goal": "See what the tests pin down and what the plan cannot know.",
+      "whyHere": "Tests are easiest to judge once the rules are known.",
+      "narrative": "The tests cover the planning rules directly. They do not cover the engine's dry-run guarantee. One existing behavior also deserves attention: the plan trusts modification times, and writing a downloaded note sets its local modification time to the time of the write.",
+      "connections": {
+        "fromPrevious": "",
+        "toNext": ""
+      },
+      "sections": [
+        {
+          "id": "plan-tests",
+          "title": "The planning rules under test",
+          "fileId": "tests-test-plan-py",
+          "startLine": 4,
+          "endLine": 21,
+          "focus": [
+            {
+              "start": 4,
+              "end": 9
+            },
+            {
+              "start": 20,
+              "end": 21
+            }
+          ],
+          "explanation": {
+            "why": "Pins down the three rules: copy what is missing, newer wins, equal is left alone.",
+            "how": "",
+            "decisions": [],
+            "interactions": "Imports only `build_plan` and its types.",
+            "assumptions": []
+          },
+          "confidence": "verified",
+          "links": {
+            "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/tests/test_plan.py#L4-L21",
+            "diff": "https://github.com/example-org/notesync/pull/57/files#diff-4cbb88c142ff7e69568d1ca43c04a387db25737ae1207d5b5679290c25e16fa1R4-R21"
+          }
+        },
+        {
+          "id": "local-write",
+          "title": "Downloads get a fresh local mtime",
+          "fileId": "notesync-local-py",
+          "startLine": 11,
+          "endLine": 18,
+          "focus": [
+            {
+              "start": 17,
+              "end": 18
+            }
+          ],
+          "explanation": {
+            "why": "Explains a limitation of time-based planning: after a download, the local copy looks newer than the remote one.",
+            "how": "`write_text` sets the file's modification time to the current time; `index` then reports that time.",
+            "decisions": [],
+            "interactions": "Unchanged by this pull request; it shapes what the next `build_plan` call sees.",
+            "assumptions": [
+              "The remote store does not adopt the client's modification time on upload."
+            ]
+          },
+          "confidence": "uncertain",
+          "links": {
+            "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/local.py#L11-L18",
+            "diff": null
+          }
+        }
+      ]
+    }
+  ],
+  "readingOrder": [
+    "planning",
+    "execution",
+    "cli",
+    "evidence"
+  ],
+  "relationships": [
+    {
+      "fromFileId": "notesync-sync-engine-py",
+      "toFileId": "notesync-sync-plan-py",
+      "kind": "calls",
+      "description": "`sync()` builds the plan."
+    },
+    {
+      "fromFileId": "notesync-cli-py",
+      "toFileId": "notesync-sync-engine-py",
+      "kind": "calls",
+      "description": "Passes `dry_run` and prints the operations."
+    },
+    {
+      "fromFileId": "notesync-sync-engine-py",
+      "toFileId": "notesync-local-py",
+      "kind": "calls",
+      "description": "Reads the index and executes writes."
+    },
+    {
+      "fromFileId": "tests-test-plan-py",
+      "toFileId": "notesync-sync-plan-py",
+      "kind": "tests",
+      "description": "Unit tests for `build_plan`."
+    }
+  ],
+  "reviewIntentions": [
+    {
+      "id": "partial-failure-output",
+      "question": "What does the user see if a transfer fails halfway through a real sync?",
+      "why": "Operations are printed only after `sync()` returns. If an upload raises, earlier operations have already happened but nothing is printed, so the user cannot tell which notes changed.",
+      "priority": "medium",
+      "category": "error-handling",
+      "chapterIds": [
+        "execution",
+        "cli"
+      ],
+      "evidence": [
+        {
+          "fileId": "notesync-sync-engine-py",
+          "startLine": 17,
+          "endLine": 18,
+          "note": "Executes before anything is printed",
+          "links": {
+            "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/engine.py#L17-L18",
+            "diff": "https://github.com/example-org/notesync/pull/57/files#diff-4bb4ffa5d2d44df50b0ccfd7e23fe09f61c9f596ff454ca71dae2e8d6b448ed5R17-R18"
+          }
+        },
+        {
+          "fileId": "notesync-cli-py",
+          "startLine": 26,
+          "endLine": 28,
+          "note": "Printing happens afterwards",
+          "links": {
+            "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/cli.py#L26-L28",
+            "diff": "https://github.com/example-org/notesync/pull/57/files#diff-6ddd6d3744195216b7a3e16eacb935f868b8e5af575ac6e59df7f2fb415cba71R26-R28"
+          }
+        }
+      ]
+    },
+    {
+      "id": "return-type-change",
+      "question": "Does anything besides the CLI call `sync()` and expect a number?",
+      "why": "The return type changes from `int` to `list[Operation]`. Inside this repository only the CLI calls it, but the package may be used as a library.",
+      "priority": "low",
+      "category": "compatibility",
+      "chapterIds": [
+        "execution"
+      ],
+      "evidence": [
+        {
+          "fileId": "notesync-sync-engine-py",
+          "startLine": 9,
+          "endLine": 9,
+          "note": "",
+          "links": {
+            "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/engine.py#L9",
+            "diff": "https://github.com/example-org/notesync/pull/57/files#diff-4bb4ffa5d2d44df50b0ccfd7e23fe09f61c9f596ff454ca71dae2e8d6b448ed5R9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "download-reupload",
+      "question": "Does a downloaded note get uploaded back on the next sync?",
+      "why": "After a download, the local file's modification time is the time of the write, which is likely newer than the remote time. The next plan would then mark the note \"newer locally\". This behavior predates the change, but the new output makes it visible to users.",
+      "priority": "medium",
+      "category": "correctness",
+      "chapterIds": [
+        "planning",
+        "evidence"
+      ],
+      "evidence": [
+        {
+          "fileId": "notesync-local-py",
+          "startLine": 17,
+          "endLine": 18,
+          "note": "Write sets a fresh mtime",
+          "links": {
+            "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/local.py#L17-L18",
+            "diff": null
+          }
+        },
+        {
+          "fileId": "notesync-sync-plan-py",
+          "startLine": 34,
+          "endLine": 35,
+          "note": "Newer locally means upload",
+          "links": {
+            "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/plan.py#L34-L35",
+            "diff": "https://github.com/example-org/notesync/pull/57/files#diff-8643b534d46d655fc4edc17b454454d86cb9b4da0f439aa0f5fdff73ec5613ebR34-R35"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dry-run-test",
+      "question": "Is there a test that a dry run performs no transfers?",
+      "why": "The whole point of the flag is that nothing is written; only the planning rules are tested.",
+      "priority": "medium",
+      "category": "testing",
+      "chapterIds": [
+        "execution",
+        "evidence"
+      ],
+      "evidence": [
+        {
+          "fileId": "notesync-sync-engine-py",
+          "startLine": 14,
+          "endLine": 16,
+          "note": "",
+          "links": {
+            "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/engine.py#L14-L16",
+            "diff": "https://github.com/example-org/notesync/pull/57/files#diff-4bb4ffa5d2d44df50b0ccfd7e23fe09f61c9f596ff454ca71dae2e8d6b448ed5R14-R16"
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "id": "output-format-change",
+      "title": "The sync output changes for every user",
+      "description": "The single summary line becomes one line per operation plus a summary with different wording. Scripts that parse the output would break.",
+      "severity": "low",
+      "confidence": "verified",
+      "mitigation": "",
+      "evidence": [
+        {
+          "fileId": "notesync-cli-py",
+          "startLine": 27,
+          "endLine": 30,
+          "note": "",
+          "links": {
+            "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/cli.py#L27-L30",
+            "diff": "https://github.com/example-org/notesync/pull/57/files#diff-6ddd6d3744195216b7a3e16eacb935f868b8e5af575ac6e59df7f2fb415cba71R27-R30"
+          }
+        }
+      ]
+    }
+  ],
+  "testing": {
+    "summary": "The planning rules are covered. The engine and the CLI are not tested.",
+    "behaviors": [
+      {
+        "behavior": "Missing notes are copied both ways",
+        "status": "covered",
+        "evidence": [
+          {
+            "fileId": "tests-test-plan-py",
+            "startLine": 4,
+            "endLine": 9,
+            "note": "",
+            "links": {
+              "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/tests/test_plan.py#L4-L9",
+              "diff": "https://github.com/example-org/notesync/pull/57/files#diff-4cbb88c142ff7e69568d1ca43c04a387db25737ae1207d5b5679290c25e16fa1R4-R9"
+            }
+          }
+        ]
+      },
+      {
+        "behavior": "The newer side wins",
+        "status": "covered",
+        "evidence": [
+          {
+            "fileId": "tests-test-plan-py",
+            "startLine": 12,
+            "endLine": 17,
+            "note": "",
+            "links": {
+              "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/tests/test_plan.py#L12-L17",
+              "diff": "https://github.com/example-org/notesync/pull/57/files#diff-4cbb88c142ff7e69568d1ca43c04a387db25737ae1207d5b5679290c25e16fa1R12-R17"
+            }
+          }
+        ]
+      },
+      {
+        "behavior": "Equal times produce no operation",
+        "status": "covered",
+        "evidence": [
+          {
+            "fileId": "tests-test-plan-py",
+            "startLine": 20,
+            "endLine": 21,
+            "note": "",
+            "links": {
+              "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/tests/test_plan.py#L20-L21",
+              "diff": "https://github.com/example-org/notesync/pull/57/files#diff-4cbb88c142ff7e69568d1ca43c04a387db25737ae1207d5b5679290c25e16fa1R20-R21"
+            }
+          }
+        ]
+      },
+      {
+        "behavior": "A dry run performs no transfers",
+        "status": "missing",
+        "evidence": [
+          {
+            "fileId": "notesync-sync-engine-py",
+            "startLine": 14,
+            "endLine": 16,
+            "note": "",
+            "links": {
+              "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/engine.py#L14-L16",
+              "diff": "https://github.com/example-org/notesync/pull/57/files#diff-4bb4ffa5d2d44df50b0ccfd7e23fe09f61c9f596ff454ca71dae2e8d6b448ed5R14-R16"
+            }
+          }
+        ]
+      }
+    ],
+    "gaps": [
+      "No test of `sync()` with fake local and remote sides.",
+      "No test of the CLI output."
+    ]
+  },
+  "uncertainties": [
+    {
+      "statement": "Whether the remote store keeps the client's modification time on upload.",
+      "kind": "unverified",
+      "reason": "Only the client (`notesync/store.py`) is in the repository."
+    },
+    {
+      "statement": "Should a dry run work without network access?",
+      "kind": "question",
+      "reason": "It still reads the remote index."
+    }
+  ],
+  "quality": {
+    "checks": [
+      {
+        "name": "Schema",
+        "status": "pass",
+        "detail": "The story matches the PR Story schema."
+      },
+      {
+        "name": "References",
+        "status": "pass",
+        "detail": "Every file and line reference exists in the analyzed snapshot."
+      },
+      {
+        "name": "Coverage",
+        "status": "pass",
+        "detail": "Every analyzed changed file appears in the story."
+      },
+      {
+        "name": "Grounding",
+        "status": "pass",
+        "detail": "Every identifier quoted in the story appears in the analyzed code."
+      },
+      {
+        "name": "Fact-check",
+        "status": "pass",
+        "detail": "No contradictions found. The story matches the code."
+      },
+      {
+        "name": "Context",
+        "status": "pass",
+        "detail": "The full context fit in the analysis budget."
+      }
+    ]
+  }
+}

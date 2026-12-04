@@ -1,0 +1,69 @@
+{
+  "name": "pr-story",
+  "version": "0.1.0",
+  "description": "Turn GitHub pull requests into guided, self-contained code review stories.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "pr-story": "./bin/pr-story.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./schema.json": "./src/schemas/story.schema.json"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "templates",
+    "src/schemas/story.schema.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.10"
+  },
+  "scripts": {
+    "build": "npm run build:player && npm run build:node",
+    "build:node": "tsc -p tsconfig.build.json",
+    "build:player": "node scripts/build-player.mjs",
+    "schema": "tsx scripts/generate-schema.ts",
+    "examples": "tsx scripts/build-examples.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm test",
+    "prepublishOnly": "npm run build && npm test",
+    "dev": "node --import tsx scripts/dev-cli.ts"
+  },
+  "keywords": [
+    "code-review",
+    "pull-request",
+    "github",
+    "ai",
+    "claude",
+    "developer-tools"
+  ],
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "commander": "^15.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "highlight.js": "^11.12.0",
+    "jsdom": "^29.1.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "rolldown": "1.3.3"
+  }
+}

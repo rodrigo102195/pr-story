@@ -1,0 +1,116 @@
+{
+  "objective": {
+    "problem": "Users cannot see what `notesync sync` will overwrite before it runs.",
+    "behaviorChange": "`sync` gains `--dry-run`, which prints the planned operations without uploading or downloading. Both modes now print one line per operation.",
+    "motivation": "Stated in the description: users asked to preview a sync.",
+    "prerequisites": [
+      "Sync compares modification times from both sides; the newer side wins."
+    ]
+  },
+  "architecture": {
+    "summary": "The CLI builds a LocalNotes and a NoteStore and calls sync(). sync() used to compare and copy in one pass; now build_plan() decides and execute() acts.",
+    "components": [
+      {
+        "path": "notesync/sync/plan.py",
+        "responsibility": "Pure planning from two indexes.",
+        "changed": true
+      },
+      {
+        "path": "notesync/sync/engine.py",
+        "responsibility": "Runs or skips the plan.",
+        "changed": true
+      },
+      {
+        "path": "notesync/cli.py",
+        "responsibility": "Flag and output.",
+        "changed": true
+      },
+      {
+        "path": "notesync/local.py",
+        "responsibility": "Local Markdown files and their mtimes.",
+        "changed": false
+      },
+      {
+        "path": "notesync/store.py",
+        "responsibility": "Remote HTTP store.",
+        "changed": false
+      }
+    ],
+    "flows": [
+      {
+        "name": "sync",
+        "steps": [
+          "read both indexes",
+          "build the plan",
+          "dry run: return it",
+          "otherwise execute each operation",
+          "print operations and a count"
+        ]
+      }
+    ],
+    "conventions": [
+      "Small modules with type hints; frozen dataclasses for values."
+    ]
+  },
+  "dependencies": [
+    {
+      "from": "notesync/sync/engine.py",
+      "to": "notesync/sync/plan.py",
+      "kind": "calls",
+      "description": "sync() builds the plan."
+    },
+    {
+      "from": "notesync/cli.py",
+      "to": "notesync/sync/engine.py",
+      "kind": "calls",
+      "description": "Passes dry_run and prints the result."
+    },
+    {
+      "from": "tests/test_plan.py",
+      "to": "notesync/sync/plan.py",
+      "kind": "tests",
+      "description": "Unit tests for build_plan."
+    }
+  ],
+  "readingPlan": [
+    {
+      "title": "A plan you can look at",
+      "goal": "Planning as data",
+      "paths": [
+        "notesync/sync/plan.py"
+      ],
+      "rationale": "The new abstraction everything else uses."
+    },
+    {
+      "title": "Running the plan, or not",
+      "goal": "Execution and dry run",
+      "paths": [
+        "notesync/sync/engine.py"
+      ],
+      "rationale": "Consumes the plan."
+    },
+    {
+      "title": "The --dry-run flag",
+      "goal": "User-facing change",
+      "paths": [
+        "notesync/cli.py"
+      ],
+      "rationale": "Last link in the chain."
+    },
+    {
+      "title": "Evidence and blind spots",
+      "goal": "Tests and what they miss",
+      "paths": [
+        "tests/test_plan.py",
+        "notesync/local.py"
+      ],
+      "rationale": "Confirms the plan, then looks at what it cannot see."
+    }
+  ],
+  "openQuestions": [
+    {
+      "question": "Do the remote store's mtimes come from the same clock as the local filesystem?",
+      "why": "Planning compares them directly."
+    }
+  ]
+}

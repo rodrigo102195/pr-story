@@ -1,0 +1,13 @@
+{
+  "summary": "One statement overstates the release behavior; everything else matches the code.",
+  "findings": [
+    {
+      "target": "section",
+      "id": "worker-loop",
+      "field": "how",
+      "issue": "The text implies any error during shutdown is caused by the abort. If `deliver` succeeds after `stop()` was called, the job is completed, not released (worker.ts line 30); release only happens when `deliver` or `complete` throws while the signal is aborted (lines 31-35).",
+      "action": "rewrite",
+      "replacement": "If `deliver` throws while the worker is not stopping, the error is rethrown as before. If it throws after `stop()` (an aborted request or sleep), the job is released. A delivery that finishes after `stop()` was called is still completed normally."
+    }
+  ]
+}
