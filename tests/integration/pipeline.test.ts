@@ -21,7 +21,7 @@ describe("generateStory with recorded responses", () => {
     const head = exampleFixture("webhook-retries").contents.head["src/delivery/deliver.ts"]!;
     expect(deliver.content.segments[0]!.lines.join("\n") + "\n").toBe(head);
     expect(deliver.diff!.added.length).toBeGreaterThan(0);
-    expect(deliver.links.source).toBe("https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/deliver.ts");
+    expect(deliver.links.source).toBe("https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/deliver.ts");
 
     const section = story.chapters[2]!.sections.find((s) => s.id === "attempt-loop")!;
     expect(section.links.source).toMatch(/deliver\.ts#L28-L65$/);

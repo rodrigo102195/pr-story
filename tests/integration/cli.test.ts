@@ -21,7 +21,7 @@ describe("pr-story CLI", () => {
   it("generates a story end to end from recorded data", () => {
     const out = temp();
     const example = join(EXAMPLES, "webhook-retries");
-    const result = cli(["generate", "example-org/hookshot#142", "--github-fixture", join(example, "github.json"), "--ai-fixture", join(example, "ai"), "--out", out]);
+    const result = cli(["generate", "prstory-sample-org/hookshot#142", "--github-fixture", join(example, "github.json"), "--ai-fixture", join(example, "ai"), "--out", out]);
     expect(result.stderr).toContain("Composing the review story");
     expect(result.code).toBe(0);
     expect(result.stdout.trim()).toMatch(/pr-story-142\.html$/);

@@ -18,14 +18,14 @@
   },
   "pullRequest": {
     "host": "github.com",
-    "owner": "example-org",
+    "owner": "prstory-sample-org",
     "repo": "hookshot",
     "number": 142,
     "title": "Retry failed webhook deliveries with exponential backoff",
-    "url": "https://github.com/example-org/hookshot/pull/142",
+    "url": "https://github.com/prstory-sample-org/hookshot/pull/142",
     "author": {
-      "login": "dev-avery",
-      "url": "https://github.com/dev-avery"
+      "login": "prstory-sample-avery",
+      "url": "https://github.com/prstory-sample-avery"
     },
     "state": "open",
     "isDraft": false,
@@ -50,19 +50,19 @@
       {
         "sha": "1f2e3d4c5b6a79881f2e3d4c5b6a79881f2e3d4c",
         "message": "Add retry configuration and retry policy",
-        "author": "dev-avery",
+        "author": "prstory-sample-avery",
         "url": null
       },
       {
         "sha": "2a3b4c5d6e7f80912a3b4c5d6e7f80912a3b4c5d",
         "message": "Retry deliveries and record attempts in dead letters",
-        "author": "dev-avery",
+        "author": "prstory-sample-avery",
         "url": null
       },
       {
         "sha": "9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b",
         "message": "Abort pending retries when the worker stops",
-        "author": "dev-avery",
+        "author": "prstory-sample-avery",
         "url": null
       }
     ]
@@ -158,8 +158,8 @@
         "removed": []
       },
       "links": {
-        "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/config/schema.ts",
-        "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-a25ae601baae9bca444c00d66e4934596768a26eafd5208c8fa077dcf31b4ae9"
+        "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/config/schema.ts",
+        "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-a25ae601baae9bca444c00d66e4934596768a26eafd5208c8fa077dcf31b4ae9"
       }
     },
     {
@@ -248,8 +248,8 @@
         ]
       },
       "links": {
-        "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/dead-letter.ts",
-        "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-40be33ec6269ef071667ecf7cfa14bc595b9f021f4ed009986ba3e80bc4df1b8"
+        "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/dead-letter.ts",
+        "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-40be33ec6269ef071667ecf7cfa14bc595b9f021f4ed009986ba3e80bc4df1b8"
       }
     },
     {
@@ -416,8 +416,8 @@
         ]
       },
       "links": {
-        "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/deliver.ts",
-        "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-be483040740520ce876514b7395296dd2e94bb7949ea60d6d1aa5c1b552dc52c"
+        "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/deliver.ts",
+        "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-be483040740520ce876514b7395296dd2e94bb7949ea60d6d1aa5c1b552dc52c"
       }
     },
     {
@@ -502,8 +502,8 @@
         "removed": []
       },
       "links": {
-        "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/retry-policy.ts",
-        "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-8aa2e801092d8fd050d8f960fd7b8d5ec94df67ede97f4bd7b9a7353fe6b47bd"
+        "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/retry-policy.ts",
+        "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-8aa2e801092d8fd050d8f960fd7b8d5ec94df67ede97f4bd7b9a7353fe6b47bd"
       }
     },
     {
@@ -599,8 +599,8 @@
         ]
       },
       "links": {
-        "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/queue/worker.ts",
-        "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-519f3b93ac45cbf95138ffaaaf340bd660f1a1d40b49723595f5391362e81bed"
+        "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/queue/worker.ts",
+        "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-519f3b93ac45cbf95138ffaaaf340bd660f1a1d40b49723595f5391362e81bed"
       }
     },
     {
@@ -735,8 +735,8 @@
         ]
       },
       "links": {
-        "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/test/delivery/deliver.test.ts",
-        "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-1fbb1e58203b0639d50141b33482449f29887fd44e47de04d9b1a429f3f99820"
+        "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/test/delivery/deliver.test.ts",
+        "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-1fbb1e58203b0639d50141b33482449f29887fd44e47de04d9b1a429f3f99820"
       }
     },
     {
@@ -814,8 +814,8 @@
         "removed": []
       },
       "links": {
-        "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/test/delivery/retry-policy.test.ts",
-        "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-1853f9cff0d79604e15607661ec3de882782ae99b6623cdc1304b52be44a78ed"
+        "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/test/delivery/retry-policy.test.ts",
+        "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-1853f9cff0d79604e15607661ec3de882782ae99b6623cdc1304b52be44a78ed"
       }
     },
     {
@@ -872,7 +872,7 @@
       },
       "diff": null,
       "links": {
-        "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/http/client.ts",
+        "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/http/client.ts",
         "diff": null
       }
     },
@@ -917,7 +917,7 @@
       },
       "diff": null,
       "links": {
-        "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/queue/job-queue.ts",
+        "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/queue/job-queue.ts",
         "diff": null
       }
     },
@@ -966,7 +966,7 @@
       },
       "diff": null,
       "links": {
-        "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/index.ts",
+        "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/index.ts",
         "diff": null
       }
     }
@@ -1014,8 +1014,8 @@
           },
           "confidence": "verified",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/config/schema.ts#L3-L12",
-            "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-a25ae601baae9bca444c00d66e4934596768a26eafd5208c8fa077dcf31b4ae9R3-R12"
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/config/schema.ts#L3-L12",
+            "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-a25ae601baae9bca444c00d66e4934596768a26eafd5208c8fa077dcf31b4ae9R3-R12"
           }
         },
         {
@@ -1043,8 +1043,8 @@
           },
           "confidence": "inferred",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/config/schema.ts#L14-L18",
-            "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-a25ae601baae9bca444c00d66e4934596768a26eafd5208c8fa077dcf31b4ae9R14-R18"
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/config/schema.ts#L14-L18",
+            "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-a25ae601baae9bca444c00d66e4934596768a26eafd5208c8fa077dcf31b4ae9R14-R18"
           }
         }
       ]
@@ -1086,8 +1086,8 @@
           },
           "confidence": "verified",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/retry-policy.ts#L11-L19",
-            "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-8aa2e801092d8fd050d8f960fd7b8d5ec94df67ede97f4bd7b9a7353fe6b47bdR11-R19"
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/retry-policy.ts#L11-L19",
+            "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-8aa2e801092d8fd050d8f960fd7b8d5ec94df67ede97f4bd7b9a7353fe6b47bdR11-R19"
           }
         },
         {
@@ -1115,8 +1115,8 @@
           },
           "confidence": "verified",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/retry-policy.ts#L21-L29",
-            "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-8aa2e801092d8fd050d8f960fd7b8d5ec94df67ede97f4bd7b9a7353fe6b47bdR21-R29"
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/retry-policy.ts#L21-L29",
+            "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-8aa2e801092d8fd050d8f960fd7b8d5ec94df67ede97f4bd7b9a7353fe6b47bdR21-R29"
           }
         },
         {
@@ -1150,8 +1150,8 @@
           },
           "confidence": "verified",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/retry-policy.ts#L31-L49",
-            "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-8aa2e801092d8fd050d8f960fd7b8d5ec94df67ede97f4bd7b9a7353fe6b47bdR31-R49"
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/retry-policy.ts#L31-L49",
+            "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-8aa2e801092d8fd050d8f960fd7b8d5ec94df67ede97f4bd7b9a7353fe6b47bdR31-R49"
           }
         }
       ]
@@ -1195,8 +1195,8 @@
           },
           "confidence": "verified",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/deliver.ts#L12-L26",
-            "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-be483040740520ce876514b7395296dd2e94bb7949ea60d6d1aa5c1b552dc52cR12-R26"
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/deliver.ts#L12-L26",
+            "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-be483040740520ce876514b7395296dd2e94bb7949ea60d6d1aa5c1b552dc52cR12-R26"
           }
         },
         {
@@ -1231,8 +1231,8 @@
           },
           "confidence": "verified",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/deliver.ts#L28-L65",
-            "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-be483040740520ce876514b7395296dd2e94bb7949ea60d6d1aa5c1b552dc52cR28-R65"
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/deliver.ts#L28-L65",
+            "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-be483040740520ce876514b7395296dd2e94bb7949ea60d6d1aa5c1b552dc52cR28-R65"
           }
         },
         {
@@ -1258,8 +1258,8 @@
           },
           "confidence": "verified",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/deliver.ts#L67-L80",
-            "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-be483040740520ce876514b7395296dd2e94bb7949ea60d6d1aa5c1b552dc52cR67-R80"
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/deliver.ts#L67-L80",
+            "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-be483040740520ce876514b7395296dd2e94bb7949ea60d6d1aa5c1b552dc52cR67-R80"
           }
         }
       ]
@@ -1304,8 +1304,8 @@
           },
           "confidence": "inferred",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/dead-letter.ts#L3-L16",
-            "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-40be33ec6269ef071667ecf7cfa14bc595b9f021f4ed009986ba3e80bc4df1b8R3-R16"
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/dead-letter.ts#L3-L16",
+            "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-40be33ec6269ef071667ecf7cfa14bc595b9f021f4ed009986ba3e80bc4df1b8R3-R16"
           }
         },
         {
@@ -1329,8 +1329,8 @@
           },
           "confidence": "verified",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/dead-letter.ts#L19-L28",
-            "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-40be33ec6269ef071667ecf7cfa14bc595b9f021f4ed009986ba3e80bc4df1b8R19-R28"
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/dead-letter.ts#L19-L28",
+            "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-40be33ec6269ef071667ecf7cfa14bc595b9f021f4ed009986ba3e80bc4df1b8R19-R28"
           }
         }
       ]
@@ -1375,8 +1375,8 @@
           },
           "confidence": "verified",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/queue/worker.ts#L19-L37",
-            "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-519f3b93ac45cbf95138ffaaaf340bd660f1a1d40b49723595f5391362e81bedR19-R37"
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/queue/worker.ts#L19-L37",
+            "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-519f3b93ac45cbf95138ffaaaf340bd660f1a1d40b49723595f5391362e81bedR19-R37"
           }
         },
         {
@@ -1402,8 +1402,8 @@
           },
           "confidence": "verified",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/queue/worker.ts#L39-L42",
-            "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-519f3b93ac45cbf95138ffaaaf340bd660f1a1d40b49723595f5391362e81bedR39-R42"
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/queue/worker.ts#L39-L42",
+            "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-519f3b93ac45cbf95138ffaaaf340bd660f1a1d40b49723595f5391362e81bedR39-R42"
           }
         },
         {
@@ -1431,7 +1431,7 @@
           },
           "confidence": "verified",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/index.ts#L14-L20",
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/index.ts#L14-L20",
             "diff": null
           }
         }
@@ -1477,8 +1477,8 @@
           },
           "confidence": "verified",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/test/delivery/retry-policy.test.ts#L5-L42",
-            "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-1853f9cff0d79604e15607661ec3de882782ae99b6623cdc1304b52be44a78edR5-R42"
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/test/delivery/retry-policy.test.ts#L5-L42",
+            "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-1853f9cff0d79604e15607661ec3de882782ae99b6623cdc1304b52be44a78edR5-R42"
           }
         },
         {
@@ -1506,8 +1506,8 @@
           },
           "confidence": "verified",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/test/delivery/deliver.test.ts#L10-L22",
-            "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-1fbb1e58203b0639d50141b33482449f29887fd44e47de04d9b1a429f3f99820R10-R22"
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/test/delivery/deliver.test.ts#L10-L22",
+            "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-1fbb1e58203b0639d50141b33482449f29887fd44e47de04d9b1a429f3f99820R10-R22"
           }
         },
         {
@@ -1535,8 +1535,8 @@
           },
           "confidence": "verified",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/test/delivery/deliver.test.ts#L31-L53",
-            "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-1fbb1e58203b0639d50141b33482449f29887fd44e47de04d9b1a429f3f99820R31-R53"
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/test/delivery/deliver.test.ts#L31-L53",
+            "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-1fbb1e58203b0639d50141b33482449f29887fd44e47de04d9b1a429f3f99820R31-R53"
           }
         }
       ]
@@ -1624,7 +1624,7 @@
           "endLine": 10,
           "note": "Redelivery after the visibility timeout",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/queue/job-queue.ts#L7-L10",
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/queue/job-queue.ts#L7-L10",
             "diff": null
           }
         },
@@ -1634,8 +1634,8 @@
           "endLine": 7,
           "note": "Attempt and delay defaults",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/config/schema.ts#L5-L7",
-            "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-a25ae601baae9bca444c00d66e4934596768a26eafd5208c8fa077dcf31b4ae9R5-R7"
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/config/schema.ts#L5-L7",
+            "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-a25ae601baae9bca444c00d66e4934596768a26eafd5208c8fa077dcf31b4ae9R5-R7"
           }
         },
         {
@@ -1644,8 +1644,8 @@
           "endLine": 63,
           "note": "The wait happens while the job is held",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/deliver.ts#L58-L63",
-            "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-be483040740520ce876514b7395296dd2e94bb7949ea60d6d1aa5c1b552dc52cR58-R63"
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/deliver.ts#L58-L63",
+            "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-be483040740520ce876514b7395296dd2e94bb7949ea60d6d1aa5c1b552dc52cR58-R63"
           }
         }
       ]
@@ -1666,8 +1666,8 @@
           "endLine": 44,
           "note": "Event id and attempt headers",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/deliver.ts#L39-L44",
-            "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-be483040740520ce876514b7395296dd2e94bb7949ea60d6d1aa5c1b552dc52cR39-R44"
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/deliver.ts#L39-L44",
+            "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-be483040740520ce876514b7395296dd2e94bb7949ea60d6d1aa5c1b552dc52cR39-R44"
           }
         }
       ]
@@ -1689,7 +1689,7 @@
           "endLine": 16,
           "note": "Four single-job workers",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/index.ts#L14-L16",
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/index.ts#L14-L16",
             "diff": null
           }
         },
@@ -1699,8 +1699,8 @@
           "endLine": 63,
           "note": "In-process sleep",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/deliver.ts#L63",
-            "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-be483040740520ce876514b7395296dd2e94bb7949ea60d6d1aa5c1b552dc52cR63"
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/deliver.ts#L63",
+            "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-be483040740520ce876514b7395296dd2e94bb7949ea60d6d1aa5c1b552dc52cR63"
           }
         }
       ]
@@ -1721,8 +1721,8 @@
           "endLine": 42,
           "note": "No classification of network errors",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/retry-policy.ts#L40-L42",
-            "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-8aa2e801092d8fd050d8f960fd7b8d5ec94df67ede97f4bd7b9a7353fe6b47bdR40-R42"
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/retry-policy.ts#L40-L42",
+            "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-8aa2e801092d8fd050d8f960fd7b8d5ec94df67ede97f4bd7b9a7353fe6b47bdR40-R42"
           }
         }
       ]
@@ -1743,8 +1743,8 @@
           "endLine": 16,
           "note": "New required fields reach the store",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/dead-letter.ts#L9-L16",
-            "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-40be33ec6269ef071667ecf7cfa14bc595b9f021f4ed009986ba3e80bc4df1b8R9-R16"
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/dead-letter.ts#L9-L16",
+            "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-40be33ec6269ef071667ecf7cfa14bc595b9f021f4ed009986ba3e80bc4df1b8R9-R16"
           }
         }
       ]
@@ -1766,8 +1766,8 @@
           "endLine": 35,
           "note": "Release on shutdown",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/queue/worker.ts#L31-L35",
-            "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-519f3b93ac45cbf95138ffaaaf340bd660f1a1d40b49723595f5391362e81bedR31-R35"
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/queue/worker.ts#L31-L35",
+            "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-519f3b93ac45cbf95138ffaaaf340bd660f1a1d40b49723595f5391362e81bedR31-R35"
           }
         },
         {
@@ -1776,8 +1776,8 @@
           "endLine": 80,
           "note": "Abortable sleep",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/deliver.ts#L67-L80",
-            "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-be483040740520ce876514b7395296dd2e94bb7949ea60d6d1aa5c1b552dc52cR67-R80"
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/deliver.ts#L67-L80",
+            "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-be483040740520ce876514b7395296dd2e94bb7949ea60d6d1aa5c1b552dc52cR67-R80"
           }
         }
       ]
@@ -1799,8 +1799,8 @@
           "endLine": 56,
           "note": "Updated on responses only",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/deliver.ts#L51-L56",
-            "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-be483040740520ce876514b7395296dd2e94bb7949ea60d6d1aa5c1b552dc52cR51-R56"
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/deliver.ts#L51-L56",
+            "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-be483040740520ce876514b7395296dd2e94bb7949ea60d6d1aa5c1b552dc52cR51-R56"
           }
         },
         {
@@ -1809,8 +1809,8 @@
           "endLine": 60,
           "note": "Recorded in the dead letter",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/deliver.ts#L60",
-            "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-be483040740520ce876514b7395296dd2e94bb7949ea60d6d1aa5c1b552dc52cR60"
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/deliver.ts#L60",
+            "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-be483040740520ce876514b7395296dd2e94bb7949ea60d6d1aa5c1b552dc52cR60"
           }
         }
       ]
@@ -1831,7 +1831,7 @@
           "endLine": 10,
           "note": "",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/queue/job-queue.ts#L7-L10",
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/queue/job-queue.ts#L7-L10",
             "diff": null
           }
         },
@@ -1841,8 +1841,8 @@
           "endLine": 63,
           "note": "",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/deliver.ts#L58-L63",
-            "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-be483040740520ce876514b7395296dd2e94bb7949ea60d6d1aa5c1b552dc52cR58-R63"
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/deliver.ts#L58-L63",
+            "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-be483040740520ce876514b7395296dd2e94bb7949ea60d6d1aa5c1b552dc52cR58-R63"
           }
         }
       ]
@@ -1861,7 +1861,7 @@
           "endLine": 16,
           "note": "",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/index.ts#L14-L16",
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/index.ts#L14-L16",
             "diff": null
           }
         },
@@ -1871,8 +1871,8 @@
           "endLine": 63,
           "note": "",
           "links": {
-            "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/deliver.ts#L63",
-            "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-be483040740520ce876514b7395296dd2e94bb7949ea60d6d1aa5c1b552dc52cR63"
+            "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/delivery/deliver.ts#L63",
+            "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-be483040740520ce876514b7395296dd2e94bb7949ea60d6d1aa5c1b552dc52cR63"
           }
         }
       ]
@@ -1891,8 +1891,8 @@
             "endLine": 13,
             "note": "",
             "links": {
-              "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/test/delivery/retry-policy.test.ts#L8-L13",
-              "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-1853f9cff0d79604e15607661ec3de882782ae99b6623cdc1304b52be44a78edR8-R13"
+              "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/test/delivery/retry-policy.test.ts#L8-L13",
+              "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-1853f9cff0d79604e15607661ec3de882782ae99b6623cdc1304b52be44a78edR8-R13"
             }
           }
         ]
@@ -1907,8 +1907,8 @@
             "endLine": 25,
             "note": "",
             "links": {
-              "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/test/delivery/retry-policy.test.ts#L21-L25",
-              "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-1853f9cff0d79604e15607661ec3de882782ae99b6623cdc1304b52be44a78edR21-R25"
+              "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/test/delivery/retry-policy.test.ts#L21-L25",
+              "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-1853f9cff0d79604e15607661ec3de882782ae99b6623cdc1304b52be44a78edR21-R25"
             }
           },
           {
@@ -1917,8 +1917,8 @@
             "endLine": 42,
             "note": "",
             "links": {
-              "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/test/delivery/deliver.test.ts#L38-L42",
-              "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-1fbb1e58203b0639d50141b33482449f29887fd44e47de04d9b1a429f3f99820R38-R42"
+              "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/test/delivery/deliver.test.ts#L38-L42",
+              "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-1fbb1e58203b0639d50141b33482449f29887fd44e47de04d9b1a429f3f99820R38-R42"
             }
           }
         ]
@@ -1933,8 +1933,8 @@
             "endLine": 36,
             "note": "",
             "links": {
-              "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/test/delivery/retry-policy.test.ts#L34-L36",
-              "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-1853f9cff0d79604e15607661ec3de882782ae99b6623cdc1304b52be44a78edR34-R36"
+              "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/test/delivery/retry-policy.test.ts#L34-L36",
+              "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-1853f9cff0d79604e15607661ec3de882782ae99b6623cdc1304b52be44a78edR34-R36"
             }
           },
           {
@@ -1943,8 +1943,8 @@
             "endLine": 60,
             "note": "",
             "links": {
-              "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/test/delivery/deliver.test.ts#L55-L60",
-              "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-1fbb1e58203b0639d50141b33482449f29887fd44e47de04d9b1a429f3f99820R55-R60"
+              "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/test/delivery/deliver.test.ts#L55-L60",
+              "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-1fbb1e58203b0639d50141b33482449f29887fd44e47de04d9b1a429f3f99820R55-R60"
             }
           }
         ]
@@ -1959,8 +1959,8 @@
             "endLine": 36,
             "note": "",
             "links": {
-              "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/test/delivery/deliver.test.ts#L31-L36",
-              "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-1fbb1e58203b0639d50141b33482449f29887fd44e47de04d9b1a429f3f99820R31-R36"
+              "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/test/delivery/deliver.test.ts#L31-L36",
+              "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-1fbb1e58203b0639d50141b33482449f29887fd44e47de04d9b1a429f3f99820R31-R36"
             }
           }
         ]
@@ -1975,8 +1975,8 @@
             "endLine": 53,
             "note": "",
             "links": {
-              "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/test/delivery/deliver.test.ts#L44-L53",
-              "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-1fbb1e58203b0639d50141b33482449f29887fd44e47de04d9b1a429f3f99820R44-R53"
+              "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/test/delivery/deliver.test.ts#L44-L53",
+              "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-1fbb1e58203b0639d50141b33482449f29887fd44e47de04d9b1a429f3f99820R44-R53"
             }
           }
         ]
@@ -1991,8 +1991,8 @@
             "endLine": 35,
             "note": "",
             "links": {
-              "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/queue/worker.ts#L31-L35",
-              "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-519f3b93ac45cbf95138ffaaaf340bd660f1a1d40b49723595f5391362e81bedR31-R35"
+              "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/queue/worker.ts#L31-L35",
+              "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-519f3b93ac45cbf95138ffaaaf340bd660f1a1d40b49723595f5391362e81bedR31-R35"
             }
           }
         ]
@@ -2007,8 +2007,8 @@
             "endLine": 12,
             "note": "",
             "links": {
-              "source": "https://github.com/example-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/config/schema.ts#L10-L12",
-              "diff": "https://github.com/example-org/hookshot/pull/142/files#diff-a25ae601baae9bca444c00d66e4934596768a26eafd5208c8fa077dcf31b4ae9R10-R12"
+              "source": "https://github.com/prstory-sample-org/hookshot/blob/9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b/src/config/schema.ts#L10-L12",
+              "diff": "https://github.com/prstory-sample-org/hookshot/pull/142/files#diff-a25ae601baae9bca444c00d66e4934596768a26eafd5208c8fa077dcf31b4ae9R10-R12"
             }
           }
         ]

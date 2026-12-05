@@ -18,14 +18,14 @@
   },
   "pullRequest": {
     "host": "github.com",
-    "owner": "example-org",
+    "owner": "prstory-sample-org",
     "repo": "notesync",
     "number": 57,
     "title": "Add --dry-run to notesync sync",
-    "url": "https://github.com/example-org/notesync/pull/57",
+    "url": "https://github.com/prstory-sample-org/notesync/pull/57",
     "author": {
-      "login": "dev-sam",
-      "url": "https://github.com/dev-sam"
+      "login": "prstory-sample-sam",
+      "url": "https://github.com/prstory-sample-sam"
     },
     "state": "merged",
     "isDraft": false,
@@ -49,13 +49,13 @@
       {
         "sha": "aa11bb22cc33dd44ee55ff66aa11bb22cc33dd44",
         "message": "Extract sync planning into build_plan",
-        "author": "dev-sam",
+        "author": "prstory-sample-sam",
         "url": null
       },
       {
         "sha": "d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea",
         "message": "Add --dry-run and print planned operations",
-        "author": "dev-sam",
+        "author": "prstory-sample-sam",
         "url": null
       }
     ]
@@ -162,8 +162,8 @@
         ]
       },
       "links": {
-        "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/cli.py",
-        "diff": "https://github.com/example-org/notesync/pull/57/files#diff-6ddd6d3744195216b7a3e16eacb935f868b8e5af575ac6e59df7f2fb415cba71"
+        "source": "https://github.com/prstory-sample-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/cli.py",
+        "diff": "https://github.com/prstory-sample-org/notesync/pull/57/files#diff-6ddd6d3744195216b7a3e16eacb935f868b8e5af575ac6e59df7f2fb415cba71"
       }
     },
     {
@@ -278,8 +278,8 @@
         ]
       },
       "links": {
-        "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/engine.py",
-        "diff": "https://github.com/example-org/notesync/pull/57/files#diff-4bb4ffa5d2d44df50b0ccfd7e23fe09f61c9f596ff454ca71dae2e8d6b448ed5"
+        "source": "https://github.com/prstory-sample-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/engine.py",
+        "diff": "https://github.com/prstory-sample-org/notesync/pull/57/files#diff-4bb4ffa5d2d44df50b0ccfd7e23fe09f61c9f596ff454ca71dae2e8d6b448ed5"
       }
     },
     {
@@ -353,8 +353,8 @@
         "removed": []
       },
       "links": {
-        "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/plan.py",
-        "diff": "https://github.com/example-org/notesync/pull/57/files#diff-8643b534d46d655fc4edc17b454454d86cb9b4da0f439aa0f5fdff73ec5613eb"
+        "source": "https://github.com/prstory-sample-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/plan.py",
+        "diff": "https://github.com/prstory-sample-org/notesync/pull/57/files#diff-8643b534d46d655fc4edc17b454454d86cb9b4da0f439aa0f5fdff73ec5613eb"
       }
     },
     {
@@ -411,8 +411,8 @@
         "removed": []
       },
       "links": {
-        "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/tests/test_plan.py",
-        "diff": "https://github.com/example-org/notesync/pull/57/files#diff-4cbb88c142ff7e69568d1ca43c04a387db25737ae1207d5b5679290c25e16fa1"
+        "source": "https://github.com/prstory-sample-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/tests/test_plan.py",
+        "diff": "https://github.com/prstory-sample-org/notesync/pull/57/files#diff-4cbb88c142ff7e69568d1ca43c04a387db25737ae1207d5b5679290c25e16fa1"
       }
     },
     {
@@ -458,7 +458,7 @@
       },
       "diff": null,
       "links": {
-        "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/local.py",
+        "source": "https://github.com/prstory-sample-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/local.py",
         "diff": null
       }
     }
@@ -499,8 +499,8 @@
           },
           "confidence": "verified",
           "links": {
-            "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/plan.py#L8-L17",
-            "diff": "https://github.com/example-org/notesync/pull/57/files#diff-8643b534d46d655fc4edc17b454454d86cb9b4da0f439aa0f5fdff73ec5613ebR8-R17"
+            "source": "https://github.com/prstory-sample-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/plan.py#L8-L17",
+            "diff": "https://github.com/prstory-sample-org/notesync/pull/57/files#diff-8643b534d46d655fc4edc17b454454d86cb9b4da0f439aa0f5fdff73ec5613ebR8-R17"
           }
         },
         {
@@ -529,8 +529,8 @@
           },
           "confidence": "inferred",
           "links": {
-            "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/plan.py#L20-L38",
-            "diff": "https://github.com/example-org/notesync/pull/57/files#diff-8643b534d46d655fc4edc17b454454d86cb9b4da0f439aa0f5fdff73ec5613ebR20-R38"
+            "source": "https://github.com/prstory-sample-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/plan.py#L20-L38",
+            "diff": "https://github.com/prstory-sample-org/notesync/pull/57/files#diff-8643b534d46d655fc4edc17b454454d86cb9b4da0f439aa0f5fdff73ec5613ebR20-R38"
           }
         }
       ]
@@ -570,8 +570,8 @@
           },
           "confidence": "verified",
           "links": {
-            "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/engine.py#L9-L19",
-            "diff": "https://github.com/example-org/notesync/pull/57/files#diff-4bb4ffa5d2d44df50b0ccfd7e23fe09f61c9f596ff454ca71dae2e8d6b448ed5R9-R19"
+            "source": "https://github.com/prstory-sample-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/engine.py#L9-L19",
+            "diff": "https://github.com/prstory-sample-org/notesync/pull/57/files#diff-4bb4ffa5d2d44df50b0ccfd7e23fe09f61c9f596ff454ca71dae2e8d6b448ed5R9-R19"
           }
         },
         {
@@ -597,8 +597,8 @@
           },
           "confidence": "inferred",
           "links": {
-            "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/engine.py#L22-L26",
-            "diff": "https://github.com/example-org/notesync/pull/57/files#diff-4bb4ffa5d2d44df50b0ccfd7e23fe09f61c9f596ff454ca71dae2e8d6b448ed5R22-R26"
+            "source": "https://github.com/prstory-sample-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/engine.py#L22-L26",
+            "diff": "https://github.com/prstory-sample-org/notesync/pull/57/files#diff-4bb4ffa5d2d44df50b0ccfd7e23fe09f61c9f596ff454ca71dae2e8d6b448ed5R22-R26"
           }
         }
       ]
@@ -635,8 +635,8 @@
           },
           "confidence": "verified",
           "links": {
-            "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/cli.py#L16-L21",
-            "diff": "https://github.com/example-org/notesync/pull/57/files#diff-6ddd6d3744195216b7a3e16eacb935f868b8e5af575ac6e59df7f2fb415cba71R16-R21"
+            "source": "https://github.com/prstory-sample-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/cli.py#L16-L21",
+            "diff": "https://github.com/prstory-sample-org/notesync/pull/57/files#diff-6ddd6d3744195216b7a3e16eacb935f868b8e5af575ac6e59df7f2fb415cba71R16-R21"
           }
         },
         {
@@ -664,8 +664,8 @@
           },
           "confidence": "inferred",
           "links": {
-            "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/cli.py#L25-L30",
-            "diff": "https://github.com/example-org/notesync/pull/57/files#diff-6ddd6d3744195216b7a3e16eacb935f868b8e5af575ac6e59df7f2fb415cba71R25-R30"
+            "source": "https://github.com/prstory-sample-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/cli.py#L25-L30",
+            "diff": "https://github.com/prstory-sample-org/notesync/pull/57/files#diff-6ddd6d3744195216b7a3e16eacb935f868b8e5af575ac6e59df7f2fb415cba71R25-R30"
           }
         }
       ]
@@ -706,8 +706,8 @@
           },
           "confidence": "verified",
           "links": {
-            "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/tests/test_plan.py#L4-L21",
-            "diff": "https://github.com/example-org/notesync/pull/57/files#diff-4cbb88c142ff7e69568d1ca43c04a387db25737ae1207d5b5679290c25e16fa1R4-R21"
+            "source": "https://github.com/prstory-sample-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/tests/test_plan.py#L4-L21",
+            "diff": "https://github.com/prstory-sample-org/notesync/pull/57/files#diff-4cbb88c142ff7e69568d1ca43c04a387db25737ae1207d5b5679290c25e16fa1R4-R21"
           }
         },
         {
@@ -733,7 +733,7 @@
           },
           "confidence": "uncertain",
           "links": {
-            "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/local.py#L11-L18",
+            "source": "https://github.com/prstory-sample-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/local.py#L11-L18",
             "diff": null
           }
         }
@@ -790,8 +790,8 @@
           "endLine": 18,
           "note": "Executes before anything is printed",
           "links": {
-            "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/engine.py#L17-L18",
-            "diff": "https://github.com/example-org/notesync/pull/57/files#diff-4bb4ffa5d2d44df50b0ccfd7e23fe09f61c9f596ff454ca71dae2e8d6b448ed5R17-R18"
+            "source": "https://github.com/prstory-sample-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/engine.py#L17-L18",
+            "diff": "https://github.com/prstory-sample-org/notesync/pull/57/files#diff-4bb4ffa5d2d44df50b0ccfd7e23fe09f61c9f596ff454ca71dae2e8d6b448ed5R17-R18"
           }
         },
         {
@@ -800,8 +800,8 @@
           "endLine": 28,
           "note": "Printing happens afterwards",
           "links": {
-            "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/cli.py#L26-L28",
-            "diff": "https://github.com/example-org/notesync/pull/57/files#diff-6ddd6d3744195216b7a3e16eacb935f868b8e5af575ac6e59df7f2fb415cba71R26-R28"
+            "source": "https://github.com/prstory-sample-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/cli.py#L26-L28",
+            "diff": "https://github.com/prstory-sample-org/notesync/pull/57/files#diff-6ddd6d3744195216b7a3e16eacb935f868b8e5af575ac6e59df7f2fb415cba71R26-R28"
           }
         }
       ]
@@ -822,8 +822,8 @@
           "endLine": 9,
           "note": "",
           "links": {
-            "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/engine.py#L9",
-            "diff": "https://github.com/example-org/notesync/pull/57/files#diff-4bb4ffa5d2d44df50b0ccfd7e23fe09f61c9f596ff454ca71dae2e8d6b448ed5R9"
+            "source": "https://github.com/prstory-sample-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/engine.py#L9",
+            "diff": "https://github.com/prstory-sample-org/notesync/pull/57/files#diff-4bb4ffa5d2d44df50b0ccfd7e23fe09f61c9f596ff454ca71dae2e8d6b448ed5R9"
           }
         }
       ]
@@ -845,7 +845,7 @@
           "endLine": 18,
           "note": "Write sets a fresh mtime",
           "links": {
-            "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/local.py#L17-L18",
+            "source": "https://github.com/prstory-sample-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/local.py#L17-L18",
             "diff": null
           }
         },
@@ -855,8 +855,8 @@
           "endLine": 35,
           "note": "Newer locally means upload",
           "links": {
-            "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/plan.py#L34-L35",
-            "diff": "https://github.com/example-org/notesync/pull/57/files#diff-8643b534d46d655fc4edc17b454454d86cb9b4da0f439aa0f5fdff73ec5613ebR34-R35"
+            "source": "https://github.com/prstory-sample-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/plan.py#L34-L35",
+            "diff": "https://github.com/prstory-sample-org/notesync/pull/57/files#diff-8643b534d46d655fc4edc17b454454d86cb9b4da0f439aa0f5fdff73ec5613ebR34-R35"
           }
         }
       ]
@@ -878,8 +878,8 @@
           "endLine": 16,
           "note": "",
           "links": {
-            "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/engine.py#L14-L16",
-            "diff": "https://github.com/example-org/notesync/pull/57/files#diff-4bb4ffa5d2d44df50b0ccfd7e23fe09f61c9f596ff454ca71dae2e8d6b448ed5R14-R16"
+            "source": "https://github.com/prstory-sample-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/engine.py#L14-L16",
+            "diff": "https://github.com/prstory-sample-org/notesync/pull/57/files#diff-4bb4ffa5d2d44df50b0ccfd7e23fe09f61c9f596ff454ca71dae2e8d6b448ed5R14-R16"
           }
         }
       ]
@@ -900,8 +900,8 @@
           "endLine": 30,
           "note": "",
           "links": {
-            "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/cli.py#L27-L30",
-            "diff": "https://github.com/example-org/notesync/pull/57/files#diff-6ddd6d3744195216b7a3e16eacb935f868b8e5af575ac6e59df7f2fb415cba71R27-R30"
+            "source": "https://github.com/prstory-sample-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/cli.py#L27-L30",
+            "diff": "https://github.com/prstory-sample-org/notesync/pull/57/files#diff-6ddd6d3744195216b7a3e16eacb935f868b8e5af575ac6e59df7f2fb415cba71R27-R30"
           }
         }
       ]
@@ -920,8 +920,8 @@
             "endLine": 9,
             "note": "",
             "links": {
-              "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/tests/test_plan.py#L4-L9",
-              "diff": "https://github.com/example-org/notesync/pull/57/files#diff-4cbb88c142ff7e69568d1ca43c04a387db25737ae1207d5b5679290c25e16fa1R4-R9"
+              "source": "https://github.com/prstory-sample-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/tests/test_plan.py#L4-L9",
+              "diff": "https://github.com/prstory-sample-org/notesync/pull/57/files#diff-4cbb88c142ff7e69568d1ca43c04a387db25737ae1207d5b5679290c25e16fa1R4-R9"
             }
           }
         ]
@@ -936,8 +936,8 @@
             "endLine": 17,
             "note": "",
             "links": {
-              "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/tests/test_plan.py#L12-L17",
-              "diff": "https://github.com/example-org/notesync/pull/57/files#diff-4cbb88c142ff7e69568d1ca43c04a387db25737ae1207d5b5679290c25e16fa1R12-R17"
+              "source": "https://github.com/prstory-sample-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/tests/test_plan.py#L12-L17",
+              "diff": "https://github.com/prstory-sample-org/notesync/pull/57/files#diff-4cbb88c142ff7e69568d1ca43c04a387db25737ae1207d5b5679290c25e16fa1R12-R17"
             }
           }
         ]
@@ -952,8 +952,8 @@
             "endLine": 21,
             "note": "",
             "links": {
-              "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/tests/test_plan.py#L20-L21",
-              "diff": "https://github.com/example-org/notesync/pull/57/files#diff-4cbb88c142ff7e69568d1ca43c04a387db25737ae1207d5b5679290c25e16fa1R20-R21"
+              "source": "https://github.com/prstory-sample-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/tests/test_plan.py#L20-L21",
+              "diff": "https://github.com/prstory-sample-org/notesync/pull/57/files#diff-4cbb88c142ff7e69568d1ca43c04a387db25737ae1207d5b5679290c25e16fa1R20-R21"
             }
           }
         ]
@@ -968,8 +968,8 @@
             "endLine": 16,
             "note": "",
             "links": {
-              "source": "https://github.com/example-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/engine.py#L14-L16",
-              "diff": "https://github.com/example-org/notesync/pull/57/files#diff-4bb4ffa5d2d44df50b0ccfd7e23fe09f61c9f596ff454ca71dae2e8d6b448ed5R14-R16"
+              "source": "https://github.com/prstory-sample-org/notesync/blob/d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea/notesync/sync/engine.py#L14-L16",
+              "diff": "https://github.com/prstory-sample-org/notesync/pull/57/files#diff-4bb4ffa5d2d44df50b0ccfd7e23fe09f61c9f596ff454ca71dae2e8d6b448ed5R14-R16"
             }
           }
         ]

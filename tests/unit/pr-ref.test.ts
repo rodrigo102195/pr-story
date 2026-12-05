@@ -3,7 +3,7 @@ import { apiUrlForHost, parsePullRequestRef, parseRemoteUrl, PullRequestRefError
 
 describe("parsePullRequestRef", () => {
   it("reads pull request URLs, including sub-pages", () => {
-    expect(parsePullRequestRef("https://github.com/acme-labs/widgets/pull/123")).toEqual({ host: "github.com", owner: "acme-labs", repo: "widgets", number: 123 });
+    expect(parsePullRequestRef("https://github.com/prstory-sample-labs/widgets/pull/123")).toEqual({ host: "github.com", owner: "prstory-sample-labs", repo: "widgets", number: 123 });
     expect(parsePullRequestRef("https://github.com/o/r/pull/9/files#diff-1")).toMatchObject({ number: 9 });
     expect(parsePullRequestRef("https://git.example.dev/team/app/pull/4")).toMatchObject({ host: "git.example.dev" });
   });

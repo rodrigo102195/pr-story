@@ -1,14 +1,14 @@
 {
-  "ref": { "host": "github.com", "owner": "example-org", "repo": "notesync", "number": 57 },
+  "ref": { "host": "github.com", "owner": "prstory-sample-org", "repo": "notesync", "number": 57 },
   "pullRequest": {
     "number": 57,
     "title": "Add --dry-run to notesync sync",
     "body": "Users asked to see what `notesync sync` will do before it overwrites anything.\n\nThis splits the sync into planning and execution so the plan can be printed without being executed, and adds `--dry-run`. The output now lists every operation in both modes.",
-    "html_url": "https://github.com/example-org/notesync/pull/57",
+    "html_url": "https://github.com/prstory-sample-org/notesync/pull/57",
     "state": "merged",
     "merged_at": "2026-10-02T09:12:00Z",
     "draft": false,
-    "user": { "login": "dev-sam", "html_url": "https://github.com/dev-sam" },
+    "user": { "login": "prstory-sample-sam", "html_url": "https://github.com/prstory-sample-sam" },
     "created_at": "2026-09-29T14:40:00Z",
     "updated_at": "2026-10-02T09:12:00Z",
     "labels": [{ "name": "cli" }],
@@ -17,8 +17,8 @@
     "head": { "ref": "dry-run", "sha": "d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea" }
   },
   "commits": [
-    { "sha": "aa11bb22cc33dd44ee55ff66aa11bb22cc33dd44", "commit": { "message": "Extract sync planning into build_plan", "author": { "name": "Sam" } }, "author": { "login": "dev-sam" } },
-    { "sha": "d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea", "commit": { "message": "Add --dry-run and print planned operations", "author": { "name": "Sam" } }, "author": { "login": "dev-sam" } }
+    { "sha": "aa11bb22cc33dd44ee55ff66aa11bb22cc33dd44", "commit": { "message": "Extract sync planning into build_plan", "author": { "name": "Sam" } }, "author": { "login": "prstory-sample-sam" } },
+    { "sha": "d15ea5ed15ea5ed15ea5ed15ea5ed15ea5ed15ea", "commit": { "message": "Add --dry-run and print planned operations", "author": { "name": "Sam" } }, "author": { "login": "prstory-sample-sam" } }
   ],
   "extraTree": ["README.md", "pyproject.toml", "tests/test_store.py"]
 }

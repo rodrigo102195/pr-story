@@ -1,7 +1,7 @@
 {
   "ref": {
     "host": "github.com",
-    "owner": "example-org",
+    "owner": "prstory-sample-org",
     "repo": "hookshot",
     "number": 142
   },
@@ -9,13 +9,13 @@
     "number": 142,
     "title": "Retry failed webhook deliveries with exponential backoff",
     "body": "Receivers sometimes return 503 or drop the connection during deploys, and today a single failure sends the event straight to the dead-letter queue. Operators then replay those events by hand.\n\nThis adds a retry loop to delivery:\n\n- exponential backoff with full jitter, configurable under `delivery.retry`\n- `Retry-After` is honoured (capped at `maxDelayMs`)\n- only transient statuses are retried; everything else fails fast\n- dead letters now record the number of attempts and the last status\n- workers abort pending retries on shutdown and release the job\n\nDefaults: 5 attempts, 500 ms base delay, 60 s cap.",
-    "html_url": "https://github.com/example-org/hookshot/pull/142",
+    "html_url": "https://github.com/prstory-sample-org/hookshot/pull/142",
     "state": "open",
     "merged_at": null,
     "draft": false,
     "user": {
-      "login": "dev-avery",
-      "html_url": "https://github.com/dev-avery"
+      "login": "prstory-sample-avery",
+      "html_url": "https://github.com/prstory-sample-avery"
     },
     "created_at": "2026-11-18T10:24:00Z",
     "updated_at": "2026-11-19T16:02:00Z",
@@ -50,7 +50,7 @@
         }
       },
       "author": {
-        "login": "dev-avery"
+        "login": "prstory-sample-avery"
       }
     },
     {
@@ -62,7 +62,7 @@
         }
       },
       "author": {
-        "login": "dev-avery"
+        "login": "prstory-sample-avery"
       }
     },
     {
@@ -74,7 +74,7 @@
         }
       },
       "author": {
-        "login": "dev-avery"
+        "login": "prstory-sample-avery"
       }
     }
   ],
